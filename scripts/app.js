@@ -1004,7 +1004,10 @@
       '<section class="ed-attire reveal">' +
         '<div class="ed-kicker">' + esc(d.attire.eyebrow) + "</div>" +
         '<h2 class="ed-h">' + esc(d.attire.title) + "</h2>" +
-        '<p class="body">' + esc(d.attire.body) + "</p>" +
+        '<p class="body">' + esc(d.attire.body) +
+          (d.attire.avoid ? ' <strong class="ed-avoid">' + esc(d.attire.avoid) + "</strong>" : "") +
+          (d.attire.bodyEnd ? " " + esc(d.attire.bodyEnd) : "") +
+        "</p>" +
       "</section>" +
       dressOptionsHTML(d.dresses) +
       '<section class="ed-colors reveal">' +

@@ -2672,11 +2672,13 @@ body.theme-editorial .ed-sched h3 {
   max-width: 640px; margin: 0 auto;
 }
 .ed-attire .body {
-  font-family: var(--ed-serif);
-  font-size: 20px; line-height: 1.7;
-  color: var(--ed-soft);
-  margin: 16px auto 0; max-width: 26em;
+  font-family: var(--ed-serif); font-weight: 500;
+  font-size: clamp(22px, 5.8vw, 25px); line-height: 1.6;
+  color: var(--ed-ink);
+  margin: 18px auto 0; max-width: 24em;
 }
+/* what to avoid, in bold so nobody misses it */
+.ed-attire .ed-avoid { font-weight: 700; color: var(--ed-ink); }
 .ed-dresses { max-width: 980px; margin: 0 auto; padding: clamp(40px, 9vw, 64px) 16px 0; }
 .ed-dress-intro {
   font-family: var(--ed-serif); font-style: italic;

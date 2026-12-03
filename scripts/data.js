@@ -881,7 +881,10 @@ var DATA = {
     attire: {
       eyebrow: "Bridesmaids",
       title: "What to Wear",
-      body: "Choose a long black dress that makes you feel beautiful. Keep it simple: no patterns, no boning, and nothing busy at the neckline, like shoulder bows. Matching another bridesmaid is completely fine."
+      // body, then avoid (shown in bold so it stands out), then bodyEnd
+      body: "Choose a long black dress that makes you feel beautiful. Keep it simple:",
+      avoid: "no patterns, no boning, and nothing busy at the neckline, like shoulder bows.",
+      bodyEnd: "Matching another bridesmaid is completely fine."
     },
     /* Dress ideas Laura likes. They are ideas, not the only choices. To add one,
        copy an entry and change the name, the details, the photo and the link.
