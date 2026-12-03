@@ -171,9 +171,9 @@
   }
 
   /* An editorial figure: a venue illustration carried over from the main site,
-     hairline framed, with a serif italic caption. The "ed-figure--bleed"
-     variant drops the frame and feathers the edges for art that sits on black
-     (the chapel at night), so it melts into the dark ground. */
+     hairline framed, with a serif italic caption. The "ed-figure--arch"
+     variant crops the photo into a tall arch with a thin gold ring, the shape
+     the dress photos use too. */
   function edFigure(p, variant) {
     if (!p || !p.src) return "";
     return '<figure class="ed-figure' + (variant ? " " + variant : "") + ' reveal">' +
@@ -222,59 +222,45 @@
     var d = DATA.home;
     var site = DATA.mainSite;
 
-    function portal(c) {
-      return '<a class="ed-portal' + (c.past ? " ed-portal--past" : "") + ' reveal" href="' +
-          esc(c.route) + '">' +
-        '<span class="ed-portal__num">' + esc(c.chapter || "") + "</span>" +
-        "<h3>" + esc(c.title) + "</h3>" +
-        '<span class="ed-portal__tag">' + esc(c.tag) + "</span>" +
-        "<p>" + esc(c.subtitle) + "</p>" +
-        '<span class="ed-portal__arrow">Enter &rarr;</span></a>';
+    function btn(href, title, tag, extra, external) {
+      return '<a class="home-btn' + (extra ? " " + extra : "") + '" href="' + esc(href) + '"' +
+          (external ? ' target="_blank" rel="noopener"' : "") + ">" +
+        '<span class="home-btn__label">' + esc(title) + "</span>" +
+        (tag ? '<span class="home-btn__tag">' + esc(tag) + "</span>" : "") +
+      "</a>";
     }
 
     // The wedding weekend first, then the main wedding website, then anything
-    // marked "past" (the bachelorette trip) at the very end of the row.
-    var current = d.cards.filter(function (c) { return !c.past; }).map(portal).join("");
-    var past = d.cards.filter(function (c) { return c.past; }).map(portal).join("");
-
-    var mainPortal =
-      '<a class="ed-portal ed-portal--main reveal" href="' + esc(site.url) +
-        '" target="_blank" rel="noopener">' +
-        '<span class="ed-portal__num">The Full Story</span>' +
-        "<h3>The Wedding Website</h3>" +
-        '<span class="ed-portal__tag">Laura &amp; William</span>' +
-        "<p>Our story, the ceremony, travel, the wedding party and the RSVP. Everything for the big day.</p>" +
-        '<span class="ed-portal__arrow">Visit the site &#8599;</span></a>';
+    // marked "past" (the bachelorette trip) at the very end of the list.
+    var current = d.cards.filter(function (c) { return !c.past; }).map(function (c) {
+      return btn(c.route, c.title, c.tag);
+    }).join("");
+    var past = d.cards.filter(function (c) { return c.past; }).map(function (c) {
+      return btn(c.route, c.title, c.tag, "home-btn--past");
+    }).join("");
+    var main = btn(site.url, "Wedding Website", "Laura & William", "home-btn--main", true);
 
     // The curtain projection leads the hero, set as a CSS background (path from
-    // data.js) and labelled for screen readers. It feathers into the dark ground.
+    // data.js) and labelled for screen readers. "The Bergkamps" glows on its
+    // left, so the buttons sit over the plain pleats on its right.
     var curtain = (d.curtain && d.curtain.image)
       ? '<div class="home-hero__curtain" role="img" aria-label="' + esc(d.curtain.alt) +
           '" style="background-image:url(&quot;' + esc(d.curtain.image) + '&quot;)"></div>'
       : "";
 
-    // The golf course at dusk, faint behind the option buttons.
-    var portalsBg = (d.backdrop && d.backdrop.image)
-      ? '<div class="home-portals__bg" aria-hidden="true" style="background-image:url(&quot;' +
-          esc(d.backdrop.image) + '&quot;)"></div>'
-      : "";
-
     el("view-home").innerHTML =
       '<section class="home-hero reveal">' +
-        curtain +
+        '<div class="home-hero__stage">' +
+          curtain +
+          '<nav class="home-hero__menu" aria-label="Wedding party pages">' +
+            current + main + past +
+          "</nav>" +
+        "</div>" +
         (d.eyebrow ? '<div class="home-hero__eyebrow">' + esc(d.eyebrow) + "</div>" : "") +
         '<h1 class="home-hero__title">' + esc(d.title) + "</h1>" +
         '<div class="home-hero__rule" aria-hidden="true"></div>' +
         (d.date ? '<div class="home-hero__date">' + esc(d.date) + "</div>" : "") +
         (d.place ? '<div class="home-hero__place">' + esc(d.place) + "</div>" : "") +
-      "</section>" +
-      '<section class="ed-portals home-portals">' +
-        portalsBg +
-        '<div class="home-portals__in">' +
-          '<div class="ed-kicker reveal">The Weekend, In Parts</div>' +
-          '<h2 class="ed-h reveal">Where To Begin</h2>' +
-          '<div class="ed-portal-grid">' + current + mainPortal + past + "</div>" +
-        "</div>" +
       "</section>" +
       edFoot(d.footerScript, d.footerLine);
   }
@@ -984,8 +970,8 @@
             'decoding="async" referrerpolicy="no-referrer" ' +
             'onerror="this.parentNode.parentNode.classList.add(\'ed-dress--noimg\')">' +
           '<span class="ed-dress__fallback" aria-hidden="true">' + esc(o.name) + "</span>" +
-          '<span class="ed-dress__num">No. ' + (numerals[i] || i + 1) + "</span>" +
         "</span>" +
+        '<span class="ed-dress__num">No. ' + (numerals[i] || i + 1) + "</span>" +
         '<span class="ed-dress__name">' + esc((o.brand ? o.brand + " " : "") + o.name) + "</span>" +
         '<span class="ed-dress__details">' + esc(o.details || "") + "</span>" +
         '<span class="ed-dress__shop">' + esc(dr.shopLabel || "Shop") + " &#8599;</span>" +
@@ -1012,7 +998,7 @@
     el("view-day-of").innerHTML =
       edPageHead(d.hero) +
       (d.hero.image
-        ? edFigure({ src: d.hero.image, alt: d.hero.imageAlt }, "ed-figure--bleed")
+        ? edFigure({ src: d.hero.image, alt: d.hero.imageAlt }, "ed-figure--arch")
         : "") +
       '<section class="ed-attire reveal">' +
         '<div class="ed-kicker">' + esc(d.attire.eyebrow) + "</div>" +
@@ -1046,7 +1032,7 @@
 
   /* -------------------------------------------------- REVEAL */
   /* Containers whose direct reveal children animate in with a soft stagger. */
-  var STAGGER_PARENTS = ".ed-portal-grid, .ed-schedule, .looks";
+  var STAGGER_PARENTS = ".ed-dress-grid, .ed-schedule, .looks";
 
   function applyStagger(scope) {
     (scope || document).querySelectorAll(STAGGER_PARENTS).forEach(function (group) {

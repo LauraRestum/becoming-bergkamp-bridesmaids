@@ -73,12 +73,6 @@ var DATA = {
       image: "assets/img/home/curtain.png",
       alt: "A softly lit white curtain with a glowing projection"
     },
-    // The golf course at dusk runs faintly behind the option buttons, the same
-    // scene the main wedding site uses.
-    backdrop: {
-      image: "assets/img/scene/course-grass.jpg",
-      alt: ""
-    },
     // In order: the wedding weekend first, the bachelorette trip last now that
     // it has happened. "chapter" is the small label over each title.
     cards: [

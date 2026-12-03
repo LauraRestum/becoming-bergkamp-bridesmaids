@@ -2192,8 +2192,8 @@ body.notice-open { overflow: hidden; }
 
 /* On the serif routes the note wears the same dress as the page under it. */
 body.theme-editorial .notice__sheet {
-  background: var(--ed-bg-2);
-  color: var(--ed-paper);
+  background: var(--ed-bg);
+  color: var(--ed-ink);
   border-color: var(--ed-rule);
 }
 body.theme-editorial .notice__eyebrow { font-family: var(--ed-label); color: var(--ed-gold); }
@@ -2201,8 +2201,7 @@ body.theme-editorial .notice__title { font-family: var(--ed-serif); font-weight:
 body.theme-editorial .notice__title::after { background: var(--ed-gold); }
 body.theme-editorial .notice__body { font-family: var(--ed-serif); opacity: .78; }
 body.theme-editorial .notice__x { color: var(--ed-faint); }
-/* The light Home variant flips the same tokens, so this reads right on both. */
-body.theme-editorial .notice__go { background: var(--ed-paper); color: var(--ed-bg); }
+body.theme-editorial .notice__go { background: var(--ed-ink); color: var(--ed-bg); }
 body.theme-editorial .notice__later { color: var(--ed-faint); font-family: var(--ed-serif); }
 
 /* ============================================ RESPONSIVE UP */
@@ -2252,16 +2251,16 @@ body.standalone main { padding-top: calc(var(--topbar-h) + env(safe-area-inset-t
 /* ============================================================
    INVITATION THEME  ::  Home, Rehearsal Dinner, The Day Of
    ------------------------------------------------------------
-   Dressed like the printed invitation and the main wedding site
-   (becomingbergkamp.com): a dark ground (#15120e), ivory type (#f1ead8),
-   Cormorant Garamond for reading, Cormorant SC SemiBold for the spaced labels,
-   and Pinyon Script (the web stand in for the invitation's script) for the
-   script lines, with antique gold hairlines and the golf course at dusk behind
-   the headers. Scoped entirely under body.theme-editorial, which the router
-   sets only on these three routes. The Bachelorette view keeps its own SEA
-   brand (Bricolage Grotesque and Jost) and is never reached by anything in
-   this block. The serif and script faces here are a deliberate, owner approved
-   exception to the app default. No em dashes anywhere.
+   The invitation's fonts on a white ground, at Laura's request ("leaning
+   into white", a little girly): Cormorant Garamond for reading, Cormorant SC
+   SemiBold for spaced labels, and Pinyon Script (the web stand in for the
+   invitation's script) for script lines, in ink (#15120e) with antique gold
+   and greenery touches, soft arches, and black kept for accents (the palette
+   band, filled buttons, the menu). Scoped entirely under body.theme-editorial,
+   which the router sets only on these three routes. The Bachelorette view
+   keeps its own SEA brand (Bricolage Grotesque and Jost) and is never reached
+   by anything in this block. The serif and script faces here are a
+   deliberate, owner approved exception to the app default. No em dashes.
    ============================================================ */
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -2285,35 +2284,35 @@ body.standalone main { padding-top: calc(var(--topbar-h) + env(safe-area-inset-t
 }
 
 body.theme-editorial {
-  --ed-bg:        #15120e;
-  --ed-bg-2:      #1c1813;
-  --ed-paper:     #f1ead8;            /* ivory, the invitation's type color */
-  --ed-cream:     #efe9de;            /* filled buttons */
-  --ed-soft:      rgba(241,234,216,.76);
-  --ed-faint:     rgba(241,234,216,.50);
-  --ed-gold:      #c8a96a;            /* antique gold, legible on the dark */
+  --ed-bg:        #ffffff;
+  --ed-bg-2:      #faf8f4;            /* the softest warm white, for panels */
+  --ed-ink:       #15120e;            /* the invitation's dark, now the type */
+  --ed-ivory:     #f1ead8;
+  --ed-soft:      rgba(21,18,14,.74);
+  --ed-faint:     rgba(21,18,14,.50);
+  --ed-gold:      #b8964f;            /* antique gold, for lines and script */
+  --ed-gold-ink:  #8a6a2c;            /* antique gold, for small type on white */
   --ed-green:     #4A7A4E;            /* greenery */
-  --ed-rule:      rgba(241,234,216,.20);
-  --ed-rule-soft: rgba(241,234,216,.10);
+  --ed-rule:      rgba(21,18,14,.16);
+  --ed-rule-soft: rgba(21,18,14,.08);
   --ed-serif:     'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --ed-label:     'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
   --ed-script:    'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
-  --ed-scene:     url('/assets/img/scene/course-grass.jpg');
   background: var(--ed-bg);
-  color: var(--ed-paper);
+  color: var(--ed-ink);
   font-family: var(--ed-serif);
   font-weight: 500;
 }
-body.theme-editorial ::selection { background: var(--ed-gold); color: var(--ed-bg); }
-body.theme-editorial :focus-visible { outline-color: var(--ed-gold); }
+body.theme-editorial ::selection { background: var(--ed-gold); color: #fff; }
+body.theme-editorial :focus-visible { outline-color: var(--ed-gold-ink); }
 
-/* the grain reads as light specks on the dark ground */
-body.theme-editorial .grain { mix-blend-mode: screen; opacity: .045; }
+/* the faintest tooth on paper */
+body.theme-editorial .grain { mix-blend-mode: multiply; opacity: .025; }
 
-/* top bar: dark glass with the one line title from the invitation,
-   BECOMING in spaced small caps and Bergkamp in script */
+/* top bar: white glass with the one line title from the invitation,
+   BECOMING in spaced small caps and Bergkamp in gold script */
 body.theme-editorial .topbar {
-  background: rgba(21,18,14,.84);
+  background: rgba(255,255,255,.88);
   border-bottom: .5px solid var(--ed-rule-soft);
 }
 body.theme-editorial .wordmark {
@@ -2322,7 +2321,7 @@ body.theme-editorial .wordmark {
   font-weight: 600;
   font-size: 12px;
   letter-spacing: .36em;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 body.theme-editorial .wordmark .gold {
   font-family: var(--ed-script);
@@ -2334,45 +2333,41 @@ body.theme-editorial .wordmark .gold {
   color: var(--ed-gold);
   transform: translateY(2px);
 }
-body.theme-editorial .hamburger span { background: var(--ed-paper); height: 1.5px; }
+body.theme-editorial .hamburger span { background: var(--ed-ink); height: 1.5px; }
 body.theme-editorial .shellglyph { color: var(--ed-gold); }
 
-/* the slide in menu wears the same dress on these routes */
-body.theme-editorial .drawer {
-  background: var(--ed-bg);
-  color: var(--ed-paper);
-  border-right: .5px solid var(--ed-rule);
-}
+/* the slide in menu stays black, the black half of black and white */
+body.theme-editorial .drawer { background: #15120e; color: #f1ead8; }
 body.theme-editorial .drawer__kicker {
   font-family: var(--ed-label); font-weight: 600;
   letter-spacing: .36em;
-  color: var(--ed-gold);
+  color: #c8a96a;
 }
 body.theme-editorial .drawer__title {
   font-family: var(--ed-script); font-weight: 400;
   font-size: 44px; line-height: 1.15; letter-spacing: 0;
   margin-top: 6px;
 }
-body.theme-editorial .drawer__rule { background: var(--ed-rule); }
-body.theme-editorial .drawer__link { border-bottom-color: var(--ed-rule-soft); color: var(--ed-paper); }
+body.theme-editorial .drawer__rule { background: rgba(241,234,216,.2); }
+body.theme-editorial .drawer__link { border-bottom-color: rgba(241,234,216,.1); color: #f1ead8; }
 body.theme-editorial .drawer__link .idx {
   font-family: var(--ed-label); font-weight: 600;
-  color: var(--ed-gold); opacity: .8;
+  color: #c8a96a; opacity: .85;
 }
 body.theme-editorial .drawer__link .label {
   font-family: var(--ed-serif); font-weight: 500;
   font-size: 25px; letter-spacing: .02em;
 }
 body.theme-editorial .drawer__link:hover,
-body.theme-editorial .drawer__link.is-active { color: var(--ed-gold); }
-body.theme-editorial .drawer__link--ext { border-top-color: var(--ed-rule); }
+body.theme-editorial .drawer__link.is-active { color: #c8a96a; }
+body.theme-editorial .drawer__link--ext { border-top-color: rgba(241,234,216,.2); }
 body.theme-editorial .drawer__soon .ey {
   font-family: var(--ed-label); font-weight: 600; letter-spacing: .32em;
-  color: var(--ed-gold);
+  color: #c8a96a;
 }
 body.theme-editorial .drawer__soon .items {
   font-family: var(--ed-serif); font-style: italic; font-weight: 500;
-  font-size: 18px; color: var(--ed-faint);
+  font-size: 18px; color: rgba(241,234,216,.5);
 }
 
 /* shared eyebrow / kicker pick up the spaced small caps */
@@ -2387,53 +2382,49 @@ body.theme-editorial h1,
 body.theme-editorial h2,
 body.theme-editorial h3 { font-family: var(--ed-serif); font-weight: 500; letter-spacing: 0; }
 
-/* outbound map button and embed, tuned for the dark ground */
+/* outbound map button and embed */
 body.theme-editorial .pill-link {
   background: transparent;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
   border: .5px solid var(--ed-rule);
   border-radius: 0;
   font-family: var(--ed-label);
   font-weight: 600;
   letter-spacing: .26em;
 }
-body.theme-editorial .pill-link::before { background: var(--ed-cream); }
-@media (hover: hover) { body.theme-editorial .pill-link:hover { color: var(--ed-bg); } }
+body.theme-editorial .pill-link::before { background: var(--ed-ink); }
+@media (hover: hover) { body.theme-editorial .pill-link:hover { color: #fff; } }
 body.theme-editorial .map-embed {
-  background: #1c1813;
-  filter: saturate(.85) brightness(.95);
+  background: var(--ed-bg-2);
+  filter: saturate(.85);
   border: .5px solid var(--ed-rule-soft);
 }
 
 /* -------------------------------------------- PAGE HEADER */
-/* Rehearsal Dinner and The Day Of open like the main site's chapter pages: the
-   golf course at dusk under a dark wash, a small caps dateline, a script line in
-   antique gold, and the page name in spaced capitals. It runs up under the
-   translucent top bar. */
+/* Rehearsal Dinner and The Day Of open like a page of the invitation: a small
+   caps dateline, a script line in antique gold, the page name in spaced
+   capitals, and a hairline with a greenery fleuron. */
 .ed-masthead {
   position: relative;
   text-align: center;
-  margin-top: calc(-1 * (var(--topbar-h) + env(safe-area-inset-top)));
-  padding: calc(var(--topbar-h) + env(safe-area-inset-top) + clamp(44px, 11vw, 84px)) 22px clamp(40px, 9vw, 64px);
-  background:
-    linear-gradient(to bottom, rgba(21,18,14,.62) 0%, rgba(21,18,14,.50) 45%, rgba(21,18,14,.86) 82%, var(--ed-bg) 100%),
-    var(--ed-scene) center / cover no-repeat;
+  padding: clamp(40px, 10vw, 76px) 22px clamp(30px, 7vw, 48px);
+  background: linear-gradient(to bottom, var(--ed-bg-2) 0%, var(--ed-bg) 100%);
 }
 .ed-dateline {
   font-family: var(--ed-label);
   font-weight: 600;
   font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
   line-height: 1.9;
-  color: var(--ed-soft);
+  color: var(--ed-faint);
   max-width: 22em; margin: 0 auto;
 }
 .ed-masthead__script {
   font-family: var(--ed-script);
   font-weight: 400;
-  font-size: clamp(54px, 15vw, 98px);
+  font-size: clamp(56px, 16vw, 100px);
   line-height: 1.12;
   color: var(--ed-gold);
-  margin-top: clamp(14px, 4vw, 24px);
+  margin-top: clamp(12px, 4vw, 22px);
 }
 .ed-masthead__title {
   font-family: var(--ed-label) !important;
@@ -2442,30 +2433,30 @@ body.theme-editorial .map-embed {
   line-height: 1.25;
   letter-spacing: .16em !important;
   text-transform: uppercase;
-  color: var(--ed-paper);
-  margin-top: 6px;
+  color: var(--ed-ink);
+  margin-top: 4px;
 }
 .ed-masthead__rule {
   display: flex; align-items: center; justify-content: center; gap: 14px;
-  margin-top: clamp(22px, 6vw, 34px);
+  margin-top: clamp(20px, 6vw, 32px);
 }
-.ed-masthead__rule span:not(.om) { width: 64px; height: .5px; background: var(--ed-rule); }
-.ed-masthead__rule .om { color: var(--ed-gold); font-size: 9px; }
+.ed-masthead__rule span:not(.om) { width: 64px; height: .5px; background: var(--ed-gold); }
+.ed-masthead__rule .om { color: var(--ed-green); font-size: 9px; }
 
 /* -------------------------------------------- ORNAMENT RULE */
 .ed-orn {
   display: flex; align-items: center; justify-content: center; gap: 18px;
   max-width: 760px; margin: clamp(28px, 7vw, 44px) auto; padding: 0 22px;
 }
-.ed-orn .ln { flex: 1; max-width: 110px; height: .5px; background: var(--ed-rule); }
-.ed-orn .om { color: var(--ed-gold); font-size: 10px; }
+.ed-orn .ln { flex: 1; max-width: 110px; height: .5px; background: var(--ed-gold); }
+.ed-orn .om { color: var(--ed-green); font-size: 10px; }
 
 /* -------------------------------------------- SECTION HEADINGS */
 .ed-kicker {
   font-family: var(--ed-label);
   font-weight: 600;
   font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--ed-gold);
+  color: var(--ed-gold-ink);
   text-align: center;
 }
 body.theme-editorial .ed-h {
@@ -2475,7 +2466,7 @@ body.theme-editorial .ed-h {
   line-height: 1.2;
   letter-spacing: .14em; text-transform: uppercase;
   text-align: center; margin-top: 14px;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 .ed-lede {
   font-family: var(--ed-serif);
@@ -2485,16 +2476,19 @@ body.theme-editorial .ed-h {
 }
 
 /* -------------------------------------------- HOME HERO */
-/* The curtain projection leads, shown in full at the top so "The Bergkamps"
-   reads clearly, then feathers into the dark ground. Under it sits one script
-   line, "Laura's Bridal Party", with the date in spaced small caps. */
+/* The curtain projection leads, shown whole. "The Bergkamps" glows on its
+   left, so the buttons sit over the plain pleats on its right. Under it sits
+   one script line, "Laura's Bridal Party", with the date in small caps. */
 body.theme-editorial .home-hero {
   position: relative;
-  overflow: hidden;
   text-align: center;
-  margin-top: calc(-1 * (var(--topbar-h) + env(safe-area-inset-top)));
-  padding: 0 0 clamp(36px, 9vw, 64px);
+  padding: 0 0 clamp(34px, 9vw, 60px);
   background: var(--ed-bg);
+}
+.home-hero__stage {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 .home-hero__curtain {
   position: relative;
@@ -2503,16 +2497,65 @@ body.theme-editorial .home-hero {
   background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%);
 }
-body.theme-editorial .home-hero__curtain { margin-top: calc(var(--topbar-h) * .35); }
+.home-hero__menu {
+  position: absolute;
+  top: 13%; bottom: 13%;
+  right: 2.5%;
+  width: 43%;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(5px, 1.4vw, 12px);
+  z-index: 2;
+  container-type: inline-size;
+}
+.home-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: clamp(7px, 1.8vw, 16px) 8px;
+  background: rgba(255,255,255,.84);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: .5px solid var(--ed-gold);
+  border-radius: 2px;
+  color: var(--ed-ink);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(21,18,14,.08);
+  transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.home-btn__label {
+  font-family: var(--ed-label);
+  font-weight: 600;
+  font-size: clamp(10.5px, 2.8vw, 15px);
+  font-size: clamp(10px, 7cqi, 15px);   /* sized to the button column */
+  letter-spacing: .1em; text-transform: uppercase;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+@media (min-width: 600px) { .home-btn__label { letter-spacing: .14em; } }
+.home-btn__tag {
+  display: none;
+  font-family: var(--ed-serif); font-style: italic;
+  font-size: 15px; line-height: 1.3;
+  color: var(--ed-gold-ink);
+  margin-top: 4px;
+}
+@media (min-width: 820px) { .home-btn__tag { display: block; } }
+@media (hover: hover) { .home-btn:hover { background: #fff; transform: translateX(-3px); } }
+.home-btn:active { background: #fff; }
+/* the wedding website button is filled black, black and white */
+.home-btn--main { background: rgba(21,18,14,.9); color: #fff; border-color: var(--ed-ink); }
+.home-btn--main .home-btn__tag { color: #e6d3a6; }
+@media (hover: hover) { .home-btn--main:hover { background: var(--ed-ink); } }
+/* the bachelorette trip sits last and quieter now that it has happened */
+.home-btn--past { background: rgba(255,255,255,.62); border-color: var(--ed-rule); }
+.home-btn--past .home-btn__label { color: var(--ed-soft); }
+
 .home-hero__eyebrow {
   font-family: var(--ed-label);
   font-weight: 600;
   font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--ed-soft);
-  margin-top: clamp(4px, 2vw, 14px);
+  color: var(--ed-faint);
+  margin-top: clamp(14px, 4vw, 26px);
 }
 body.theme-editorial .home-hero__title {
   font-family: var(--ed-script);
@@ -2520,107 +2563,25 @@ body.theme-editorial .home-hero__title {
   font-size: clamp(54px, 15.5vw, 104px);
   line-height: 1.12;
   letter-spacing: 0;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
   max-width: 9em;
-  margin: 6px auto 0;
+  margin: 4px auto 0;
   padding: 0 18px;
   text-wrap: balance;
 }
-.home-hero__rule { width: 64px; height: .5px; background: var(--ed-rule); margin: 22px auto 18px; }
+.home-hero__rule { width: 64px; height: .5px; background: var(--ed-gold); margin: 22px auto 18px; }
 .home-hero__date {
   font-family: var(--ed-label);
   font-weight: 600;
   font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 .home-hero__place {
   font-family: var(--ed-serif); font-style: italic;
   font-size: 18px; letter-spacing: .03em;
-  color: var(--ed-gold);
+  color: var(--ed-green);
   margin-top: 6px;
 }
-
-/* -------------------------------------------- PORTAL CARDS (home buttons) */
-.ed-portals { max-width: 1100px; margin: 0 auto; padding: clamp(40px, 9vw, 68px) 22px; }
-.ed-portal-grid {
-  display: grid; grid-template-columns: 1fr; gap: 14px;
-  margin-top: clamp(28px, 7vw, 48px);
-}
-@media (min-width: 760px) { .ed-portal-grid { grid-template-columns: 1fr 1fr; } }
-.ed-portal {
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center;
-  background: rgba(28,24,19,.88);
-  border: .5px solid var(--ed-rule);
-  outline: .5px solid var(--ed-rule-soft);
-  outline-offset: -7px;
-  padding: 36px 26px 24px;
-  text-decoration: none;
-  color: var(--ed-paper);
-  position: relative; overflow: hidden;
-  transition: transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
-}
-@media (hover: hover) {
-  .ed-portal:hover { transform: translateY(-3px); border-color: var(--ed-gold); background: rgba(34,29,22,.92); }
-}
-.ed-portal:active { border-color: var(--ed-gold); }
-.ed-portal__num {
-  font-family: var(--ed-label);
-  font-weight: 600;
-  font-size: 11px; letter-spacing: .38em; text-transform: uppercase;
-  color: var(--ed-gold);
-  margin-bottom: 14px;
-}
-body.theme-editorial .ed-portal h3 {
-  font-family: var(--ed-label);
-  font-weight: 600;
-  font-size: clamp(22px, 6.2vw, 30px);
-  letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
-  color: var(--ed-paper);
-}
-.ed-portal__tag {
-  font-family: var(--ed-serif); font-style: italic;
-  font-size: 17px; letter-spacing: .02em;
-  color: var(--ed-gold);
-  margin-top: 8px;
-}
-.ed-portal p {
-  font-family: var(--ed-serif);
-  font-size: 17px; line-height: 1.6;
-  color: var(--ed-soft);
-  margin: 10px 0 22px; flex: 1;
-  max-width: 24em;
-}
-.ed-portal__arrow {
-  align-self: stretch;
-  font-family: var(--ed-label);
-  font-weight: 600;
-  font-size: 11px; letter-spacing: .36em; text-transform: uppercase;
-  color: var(--ed-paper);
-  border-top: .5px solid var(--ed-rule);
-  padding-top: 16px;
-}
-.ed-portal--main { border-color: var(--ed-gold); background: rgba(38,31,20,.9); }
-.ed-portal--main .ed-portal__arrow { color: var(--ed-gold); }
-/* the bachelorette trip sits last and quieter now that it has happened */
-.ed-portal--past { background: rgba(21,18,14,.72); padding: 26px 24px 20px; }
-body.theme-editorial .ed-portal--past h3 { font-size: clamp(19px, 5vw, 24px); color: var(--ed-soft); }
-.ed-portal--past p { margin-bottom: 16px; font-size: 16px; }
-
-/* the golf course at dusk, faint behind the buttons */
-.home-portals { position: relative; overflow: hidden; }
-.home-portals__bg {
-  position: absolute; inset: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: .55;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-}
-.home-portals__in { position: relative; z-index: 1; }
 
 /* -------------------------------------------- SCHEDULE */
 .ed-schedule {
@@ -2643,14 +2604,14 @@ body.theme-editorial .ed-sched h3 {
   font-weight: 600;
   font-size: clamp(18px, 5vw, 24px); letter-spacing: .14em; text-transform: uppercase;
   line-height: 1.3;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
-.ed-sched .venue { font-family: var(--ed-serif); font-size: 19px; margin-top: 8px; color: var(--ed-paper); }
+.ed-sched .venue { font-family: var(--ed-serif); font-size: 19px; margin-top: 8px; color: var(--ed-ink); }
 .ed-sched .place { font-family: var(--ed-serif); font-size: 16px; color: var(--ed-soft); margin-top: 2px; }
 .ed-sched .when  {
   font-family: var(--ed-serif); font-style: italic;
   font-size: 16px;
-  color: var(--ed-gold); margin-top: 6px;
+  color: var(--ed-green); margin-top: 6px;
 }
 .ed-sched .map-full { grid-column: 1 / -1; }
 .ed-sched-note {
@@ -2678,15 +2639,16 @@ body.theme-editorial .ed-sched h3 {
   color: var(--ed-soft);
   margin-top: 12px;
 }
-/* full bleed, frameless art that feathers into the dark ground */
-.ed-figure--bleed { max-width: none; margin: 0; padding: 0; }
-.ed-figure--bleed img {
+/* the Day Of opener: the church framed in a soft arch, like a chapel window */
+.ed-figure--arch { margin-top: 0; }
+.ed-figure--arch img {
+  width: min(74%, 380px); margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover; object-position: 18% center;
   border: 0;
-  width: min(680px, 100%); margin: 0 auto;
-  -webkit-mask-image: radial-gradient(125% 92% at 50% 44%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(125% 92% at 50% 44%, #000 58%, transparent 100%);
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--ed-gold);
 }
-.ed-figure--bleed figcaption { margin-top: 4px; padding: 0 22px; }
 /* a figure that lives inside a schedule row, spanning both columns */
 .ed-figure--inline {
   grid-column: 1 / -1;
@@ -2709,19 +2671,21 @@ body.theme-editorial .ed-sched h3 {
 }
 .ed-dresses { max-width: 980px; margin: 0 auto; padding: clamp(40px, 9vw, 64px) 16px 0; }
 .ed-dress-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 30px 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 34px 14px;
   margin-top: clamp(26px, 6vw, 40px);
 }
-@media (min-width: 760px) { .ed-dress-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 22px; } }
+@media (min-width: 760px) { .ed-dress-grid { grid-template-columns: repeat(3, 1fr); gap: 44px 22px; } }
 .ed-dress {
   display: flex; flex-direction: column; align-items: center;
-  text-align: center; text-decoration: none; color: var(--ed-paper);
+  text-align: center; text-decoration: none; color: var(--ed-ink);
 }
+/* each dress stands in an arch, like a little dressing room window */
 .ed-dress__frame {
   position: relative; display: block; width: 100%;
   aspect-ratio: 3 / 4; overflow: hidden;
-  background: linear-gradient(160deg, #221d16, #15120e);
-  border: .5px solid var(--ed-rule);
+  background: linear-gradient(170deg, var(--ed-bg-2), #efe9de);
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 4.5px var(--ed-gold);
 }
 .ed-dress__frame img {
   width: 100%; height: 100%;
@@ -2729,14 +2693,6 @@ body.theme-editorial .ed-sched h3 {
   transition: transform .6s var(--ease);
 }
 @media (hover: hover) { .ed-dress:hover .ed-dress__frame img { transform: scale(1.03); } }
-.ed-dress__num {
-  position: absolute; top: 8px; left: 8px;
-  font-family: var(--ed-label); font-weight: 600;
-  font-size: 10px; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--ed-gold);
-  background: rgba(21,18,14,.78);
-  padding: 5px 9px 4px;
-}
 .ed-dress__fallback {
   display: none;
   position: absolute; inset: 0;
@@ -2747,10 +2703,16 @@ body.theme-editorial .ed-sched h3 {
 }
 .ed-dress--noimg img { display: none; }
 .ed-dress--noimg .ed-dress__fallback { display: grid; }
+.ed-dress__num {
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ed-gold-ink);
+  margin-top: 16px;
+}
 .ed-dress__name {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
-  margin-top: 14px;
+  margin-top: 4px;
 }
 .ed-dress__details {
   font-family: var(--ed-serif); font-style: italic;
@@ -2761,8 +2723,8 @@ body.theme-editorial .ed-sched h3 {
 .ed-dress__shop {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--ed-gold);
-  border-bottom: .5px solid currentColor;
+  color: var(--ed-ink);
+  border-bottom: .5px solid var(--ed-gold);
   padding-bottom: 3px;
   margin-top: 10px;
 }
@@ -2770,18 +2732,19 @@ body.theme-editorial .ed-sched h3 {
   font-family: var(--ed-serif); font-style: italic;
   font-size: 17px; line-height: 1.6;
   color: var(--ed-soft);
-  text-align: center; max-width: 28em; margin: clamp(28px, 6vw, 40px) auto 0;
+  text-align: center; max-width: 28em; margin: clamp(30px, 6vw, 42px) auto 0;
 }
 
-/* -------------------------------------------- COLORS */
+/* -------------------------------------------- COLORS (the black band) */
 .ed-colors {
   text-align: center;
   padding: clamp(54px, 11vw, 88px) 22px;
-  border-top: .5px solid var(--ed-rule);
-  border-bottom: .5px solid var(--ed-rule);
   margin-top: clamp(50px, 11vw, 84px);
-  background: radial-gradient(90% 70% at 50% 0%, rgba(74,122,78,.10) 0%, transparent 70%);
+  background: #15120e;
+  color: #f1ead8;
 }
+.ed-colors .ed-kicker { color: #c8a96a; }
+body.theme-editorial .ed-colors .ed-h { color: #f1ead8; }
 .ed-colors .dots { display: flex; justify-content: center; gap: clamp(20px, 6vw, 34px); margin: 26px 0; }
 .ed-colors .d {
   width: 42px; height: 42px; border-radius: 50%;
@@ -2796,7 +2759,7 @@ body.theme-editorial .ed-sched h3 {
 .ed-colors .statement {
   font-family: var(--ed-serif); font-style: italic;
   font-size: clamp(22px, 5.6vw, 30px); line-height: 1.4;
-  color: var(--ed-gold);
+  color: #c8a96a;
   max-width: 16em; margin: 0 auto;
 }
 
@@ -2808,26 +2771,26 @@ body.theme-editorial .ed-sched h3 {
 .ed-foot .sub {
   font-family: var(--ed-script);
   font-size: clamp(40px, 11vw, 56px); line-height: 1.2;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 .ed-foot .mono {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 13px; letter-spacing: .42em;
-  color: var(--ed-gold);
+  color: var(--ed-gold-ink);
   margin-top: 14px;
 }
 .ed-sitelink {
   display: inline-flex; align-items: center; gap: 9px;
   margin-top: 30px; padding: 15px 30px;
-  background: var(--ed-cream);
+  background: var(--ed-ink);
   border: 0;
   font-family: var(--ed-label); font-weight: 600;
   font-size: 11px; letter-spacing: .32em; text-transform: uppercase;
-  color: var(--ed-bg); text-decoration: none;
+  color: #fff; text-decoration: none;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
-@media (hover: hover) { .ed-sitelink:hover { background: var(--ed-gold); } }
-.ed-sitelink:active { background: var(--ed-gold); }
+@media (hover: hover) { .ed-sitelink:hover { background: var(--ed-gold-ink); } }
+.ed-sitelink:active { background: var(--ed-gold-ink); }
 .ed-foot .credit {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 9px; letter-spacing: .4em; text-transform: uppercase;
@@ -2835,37 +2798,37 @@ body.theme-editorial .ed-sched h3 {
   margin-top: 28px;
 }
 
-/* the phone list takes on the invitation dress */
+/* the phone list in the invitation dress */
 body.theme-editorial .contacts { margin-bottom: clamp(48px, 11vw, 72px); }
 body.theme-editorial .contacts__eyebrow {
   font-family: var(--ed-label); font-weight: 600; letter-spacing: .36em;
-  color: var(--ed-gold); opacity: 1;
+  color: var(--ed-gold-ink); opacity: 1;
 }
 body.theme-editorial .contacts__title {
   font-family: var(--ed-label); font-weight: 600;
   font-size: clamp(22px, 6vw, 30px);
   letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 body.theme-editorial .contact { border-top-color: var(--ed-rule); }
 body.theme-editorial .contact:last-child { border-bottom-color: var(--ed-rule); }
 body.theme-editorial .contact__name {
   font-family: var(--ed-serif); font-weight: 500;
   font-size: 21px;
-  color: var(--ed-paper);
+  color: var(--ed-ink);
 }
 body.theme-editorial .contact__role {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 10px; letter-spacing: .24em;
-  color: var(--ed-gold);
+  color: var(--ed-gold-ink);
 }
 body.theme-editorial .contact__num {
   font-family: var(--ed-serif); font-weight: 500;
   font-size: 18px;
-  color: var(--ed-soft);
+  color: var(--ed-green);
 }
-@media (hover: hover) { body.theme-editorial .contact__num:hover { color: var(--ed-gold); } }
-body.theme-editorial .contact__num:active { color: var(--ed-gold); }
+@media (hover: hover) { body.theme-editorial .contact__num:hover { color: var(--ed-gold-ink); } }
+body.theme-editorial .contact__num:active { color: var(--ed-gold-ink); }
 
 /* drawer link out to the main wedding site */
 .drawer__link--ext { margin-top: 12px; border-top: 1px solid rgba(227,207,156,.22); }
