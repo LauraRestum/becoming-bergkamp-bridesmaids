@@ -966,6 +966,15 @@ var DATA = {
           alt: "The Show Me Your Mumu Jodie in black luxe satin, with a draped neckline and a side slit",
           link: "https://showmeyourmumu.com/collections/mumu-weddings-black-bridesmaid-dresses/products/jodie-dress-black-luxe-satin",
           shopLabel: "Shop on Mumu"
+        },
+        {
+          name: "Jasmine",
+          brand: "Show Me Your Mumu",
+          details: "Halter maxi · Open back · Luxe satin",
+          image: "https://showmeyourmumu.com/cdn/shop/files/BM1-0368N_BK62_05_e2aeb865-5f29-467f-81a6-8c15cd26d5ca_600x.jpg?v=1721864427",
+          alt: "The Show Me Your Mumu Jasmine in black luxe satin, a bias cut halter maxi with a high neck and an open back",
+          link: "https://showmeyourmumu.com/collections/mumu-weddings-black-bridesmaid-dresses/products/jasmine-halter-maxi-dress-black-luxe-satin",
+          shopLabel: "Shop on Mumu"
         }
       ]
     },
