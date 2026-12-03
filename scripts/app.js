@@ -974,7 +974,7 @@
         '<span class="ed-dress__num">No. ' + (numerals[i] || i + 1) + "</span>" +
         '<span class="ed-dress__name">' + esc((o.brand ? o.brand + " " : "") + o.name) + "</span>" +
         '<span class="ed-dress__details">' + esc(o.details || "") + "</span>" +
-        '<span class="ed-dress__shop">' + esc(dr.shopLabel || "Shop") + " &#8599;</span>" +
+        '<span class="ed-dress__shop">' + esc(o.shopLabel || dr.shopLabel || "Shop") + " &#8599;</span>" +
       "</a>";
     }).join("");
     return '<section class="ed-dresses">' +

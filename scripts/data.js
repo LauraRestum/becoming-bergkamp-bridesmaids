@@ -885,12 +885,13 @@ var DATA = {
     },
     /* Dress ideas Laura likes. They are ideas, not the only choices. To add one,
        copy an entry and change the name, the details, the photo and the link.
-       Photos load straight from Azazie. */
+       Photos load straight from the shop. A dress from another shop gets its
+       own shopLabel; the rest use the section's. */
     dresses: {
       eyebrow: "Some Ideas",
       title: "Dresses I Love",
       intro: "No need to pick one of these exact dresses. They're just a few I love, to help you find yours.",
-      note: "If you fall for one of these, they're made to order, so check Azazie's shipping time before you buy.",
+      note: "If you fall for one of the Azazie dresses, they're made to order, so check the shipping time before you buy.",
       shopLabel: "Shop on Azazie",
       options: [
         {
@@ -956,6 +957,15 @@ var DATA = {
           image: "https://cdn-1.azazie.com/upimg/s600/18/27/4a70212073a53cc57756c019e61f1827.jpg",
           alt: "The Azazie Lainey in black: a floor length stretch satin A-line with pockets",
           link: "https://www.azazie.com/products/azazie-lainey-black-a-line-stretch-satin-floor-length-bridesmaid-dress-with-pockets/44179294"
+        },
+        {
+          name: "Jodie",
+          brand: "Show Me Your Mumu",
+          details: "Draped neckline · Side slit · Luxe satin",
+          image: "https://showmeyourmumu.com/cdn/shop/files/BM3-5350_BK62_02_cfb8de4f-4b41-484e-a1f1-80bf7813c71a_600x.jpg?v=1743527713",
+          alt: "The Show Me Your Mumu Jodie in black luxe satin, with a draped neckline and a side slit",
+          link: "https://showmeyourmumu.com/collections/mumu-weddings-black-bridesmaid-dresses/products/jodie-dress-black-luxe-satin",
+          shopLabel: "Shop on Mumu"
         }
       ]
     },
