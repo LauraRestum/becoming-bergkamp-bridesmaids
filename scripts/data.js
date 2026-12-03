@@ -852,15 +852,10 @@ var DATA = {
       {
         time: "After",
         name: "Rehearsal Dinner",
-        venue: "The Hall at Saint Rose Mount Vernon",
-        place: "Cheney, Kansas",
+        venue: "Church of the Magdalen",
+        place: "Wichita, Kansas",
         when: "to follow the blessing",
-        // no map for this one
-        photo: {
-          src: "assets/img/venue/st-rose-hall.jpg",
-          alt: "The Saint Rose Family Center hall, set for the rehearsal dinner",
-          caption: "The Hall at Saint Rose Mount Vernon, for dinner after"
-        }
+        map: mapFor("Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206")
       }
     ],
     footerScript: "see you there",

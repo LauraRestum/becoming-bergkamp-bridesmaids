@@ -12,7 +12,7 @@
 
   Bump CACHE when shipping so clients pick up a new worker and drop the old art.
 */
-var CACHE = "bergkamp-v57";
+var CACHE = "bergkamp-v58";
 
 var SHELL = [
   "/",
@@ -31,7 +31,6 @@ var SHELL = [
   "/assets/img/venue/central-community-exterior.jpg",
   "/assets/img/venue/central-community-interior.jpg",
   "/assets/img/venue/st-rose-chapel.jpg",
-  "/assets/img/venue/st-rose-hall.jpg",
   "/assets/img/venue/crestview-entrance.png",
   "/assets/img/venue/crestview-ballroom.png",
   "/assets/img/venue/crestview-dressing-room.png",
