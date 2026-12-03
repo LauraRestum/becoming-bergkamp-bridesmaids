@@ -24,14 +24,22 @@ before making structural changes.
    body). No cursive or script faces (Sacramento was removed at Laura's request
    for a more modern, bolder look). Never fall back to Inter, Roboto, Arial,
    Montserrat, or system fonts in the design.
-   - **Theme exception (Home, The Day Before, The Day Of):** at Laura's request,
-     these three routes wear the main wedding site's editorial look (near black
-     ground, **Rosaline** serif, **Vintage Glamour** labels, a **Hijrnotes**
-     newspaper masthead) so the hub and `becoming-bergkamp.vercel.app` read as
-     one family. This is scoped to `body.theme-editorial` (set by the router)
-     and the self hosted faces in `fonts/`. The **Bachelorette view is never
-     touched** and keeps Bricolage Grotesque and Jost. Do not spread the serif
-     theme onto the Bachelorette.
+   - **Theme exception (Home, Rehearsal Dinner, The Day Of):** at Laura's
+     request (Dec 2026), these three routes wear the wedding invitation's look,
+     the same one the main wedding site (`becomingbergkamp.com`) wears: a dark
+     ground (#15120e), ivory type (#f1ead8), **Cormorant Garamond** for reading,
+     **Cormorant SC SemiBold** for spaced labels, and **Pinyon Script** (the web
+     stand in for the invitation's script) for script lines such as "Bergkamp"
+     and the page headers, with antique gold hairlines and the golf course at
+     dusk behind the headers. Laura approved the script face for these routes.
+     This is scoped to `body.theme-editorial` (set by the router) and the self
+     hosted faces in `fonts/`. The **Bachelorette view is never touched** and
+     keeps Bricolage Grotesque and Jost. Do not spread this theme onto the
+     Bachelorette.
+   - The Rehearsal Dinner page lives at `#/day-before` (route kept so older
+     links still land). Day Of times follow the printed invitation. The dress
+     options are `DATA.dayOf.dresses.options` in `scripts/data.js`; add one by
+     copying an entry.
 4. This is **not an Envision project**. Do not apply any Envision brand system
    and do not use Montserrat.
 5. The Boardwalk widget tee is a **surprise**. Never render any graphic or text

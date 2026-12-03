@@ -7,7 +7,7 @@ Bachelorette sub-brand: **All You SEA is Love** (the capital SEA is on purpose).
 
 ## What is in here
 
-- **Home**, **Bachelorette Trip**, **The Day Before**, and **The Day Of**.
+- **Home**, **Rehearsal Dinner**, **The Day Of** (with the dress options), and **Bachelorette Trip**.
 - A **Boardwalk "Pick Your Shorts"** look builder, both embedded in the
   Bachelorette view and as a standalone page (`boardwalk-looks.html`).
 - Installable as a Progressive Web App (works offline, adds to the home screen).
@@ -70,7 +70,7 @@ no server functions. Vercel serves the static files directly.
 - No em dashes anywhere.
 - The wedding colors are always written exactly as
   "black and white with hints of greenery and notes of antique gold."
-- Fonts are Bricolage Grotesque and Jost. No cursive or script faces.
+- Fonts are Bricolage Grotesque and Jost on the Bachelorette view. Home, Rehearsal Dinner and The Day Of use the invitation faces (Cormorant Garamond, Cormorant SC, Pinyon Script) self hosted in `fonts/`.
 - The Boardwalk tee is a surprise. Never put any graphic or text on it.
 - No backend, no logins, no forms that submit anywhere.
 

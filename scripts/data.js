@@ -24,7 +24,7 @@ var DATA = {
   /* The main wedding website, for cross links from this hub so the two stay
      interconnected. Update the URL here in one place if it ever changes. */
   mainSite: {
-    url: "https://becoming-bergkamp.vercel.app/",
+    url: "https://becomingbergkamp.com/",
     label: "Main Wedding Site"
   },
 
@@ -34,7 +34,7 @@ var DATA = {
      app open (nothing is stored on anyone's phone), and the button drops them
      straight onto the day it is about. */
   notice: {
-    active: true,
+    active: false, // retired Dec 2026: the bachelorette trip is over
     eyebrow: "Group Update",
     title: "The group shirt color changed",
     body: "Our matching Boardwalk tee is blue now, not white. Nothing else moves: your bottoms are still your pick, so keep the pair you already chose.",
@@ -63,43 +63,49 @@ var DATA = {
 
   /* ---------------------------------------------------------------- HOME */
   home: {
-    // The hub leads with one line, "Laura's Bridal Party", set over the curtain.
+    // The hub leads with the curtain projection, then one script line,
+    // "Laura's Bridal Party", in the invitation's dress.
     title: "Laura’s Bridal Party",
-    // The curtain projection leads the hero in full, clearly seen, with its lit
-    // floor melting into a warm dance floor that carries the title below it. The
-    // black and white checkerboard is the backdrop behind the option buttons.
+    eyebrow: "Welcome to",
+    date: "Saturday, March 20th, 2027",
+    place: "Wichita, Kansas",
     curtain: {
       image: "assets/img/home/curtain.png",
       alt: "A softly lit white curtain with a glowing projection"
     },
-    checkerboard: {
-      image: "assets/img/home/checkerboard.jpg",
-      alt: "A black and white checkerboard"
+    // The golf course at dusk runs faintly behind the option buttons, the same
+    // scene the main wedding site uses.
+    backdrop: {
+      image: "assets/img/scene/course-grass.jpg",
+      alt: ""
     },
+    // In order: the wedding weekend first, the bachelorette trip last now that
+    // it has happened. "chapter" is the small label over each title.
     cards: [
       {
-        route: "#/bachelorette",
-        theme: "card--sea",
-        tag: "all you sea is love",
-        title: "Bachelorette Trip",
-        subtitle: "Myrtle Beach · August 2026"
-      },
-      {
         route: "#/day-before",
-        theme: "card--greenery",
-        tag: "friday",
-        title: "The Day Before",
-        subtitle: "Rehearsal, blessing & dinner"
+        chapter: "Chapter I",
+        tag: "Friday, March 19th",
+        title: "Rehearsal Dinner",
+        subtitle: "The rehearsal, the blessing and dinner after"
       },
       {
         route: "#/day-of",
-        theme: "card--blackgold",
-        tag: "the big day",
+        chapter: "Chapter II",
+        tag: "Saturday, March 20th",
         title: "The Day Of",
-        subtitle: "Ceremony, reception & attire"
+        subtitle: "Your dress options, the colors and the order of the day"
+      },
+      {
+        route: "#/bachelorette",
+        chapter: "Looking Back",
+        tag: "all you sea is love",
+        title: "Bachelorette Trip",
+        subtitle: "Myrtle Beach · August 2026",
+        past: true
       }
     ],
-    footerScript: "sea you soon",
+    footerScript: "see you soon",
     footerLine: "Built for our people, with love"
   },
 
@@ -818,9 +824,9 @@ var DATA = {
   /* --------------------------------------------------------- DAY BEFORE */
   dayBefore: {
     hero: {
-      kicker: "friday",
-      headline: "The Day Before",
-      subtitle: "March 19, 2027"
+      dateline: "Chapter I · Friday, March 19th, 2027",
+      script: "The Night Before",
+      headline: "Rehearsal Dinner"
     },
     schedule: [
       {
@@ -864,27 +870,102 @@ var DATA = {
       }
     ],
     footerScript: "see you there",
-    footerLine: "Friday · March 19, 2027"
+    footerLine: "Friday, March 19th, 2027"
   },
 
   /* ------------------------------------------------------------ DAY OF */
+  /* Times and places follow the printed invitation. */
   dayOf: {
     hero: {
-      kicker: "at last",
-      headline: ["The ", "Day Of"], // first word renders gold italic
-      subtitle: "March 20, 2027 · Wichita, Kansas",
+      dateline: "Chapter II · Saturday, March 20th, 2027",
+      script: "At Last",
+      headline: "The Day Of",
       // The church exterior, full bleed, sets the scene for the day.
       image: "assets/img/venue/central-community-exterior.jpg",
       imageAlt: "Central Community Church, stone gables and a cross against the Kansas sky"
     },
+    attire: {
+      eyebrow: "Bridesmaids",
+      title: "What to Wear",
+      body: "Long, black and plain, with no patterns. Pick the dress below that you feel best in. Matching another bridesmaid is completely fine."
+    },
+    /* The dress options. To add one, copy an entry and change the name, the
+       details, the photo and the link. Photos load straight from Azazie. */
+    dresses: {
+      eyebrow: "The Options",
+      title: "Pick Your Dress",
+      note: "Each one is made to order, so check the shipping time on Azazie when you order.",
+      shopLabel: "Shop on Azazie",
+      options: [
+        {
+          name: "Velli",
+          brand: "Azazie",
+          details: "Sheath · High neck · Metallic satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/7c/42/8bad3d48312ba8aa17e5951709477c42.jpg",
+          alt: "The Azazie Velli in black: a floor length metallic satin sheath with a high neck",
+          link: "https://www.azazie.com/products/azazie-velli-black-sheath-high-neck-metallic-satin-floor-length-bridesmaid-dress/81991173"
+        },
+        {
+          name: "Akilah",
+          brand: "Azazie",
+          details: "Mermaid · One shoulder · Stretch satin",
+          image: "https://cdn-1.azazie.com/upimg/h65/39/5e/f10a54ef7f03e627c2404e3989f0395e.jpg.webp",
+          alt: "The Azazie Akilah in black: a floor length stretch satin mermaid with one shoulder",
+          link: "https://www.azazie.com/products/azazie-akilah-black-mermaid-one-shoulder-stretch-satin-floor-length-bridesmaid-dress/79306511"
+        },
+        {
+          name: "Doretta",
+          brand: "Azazie",
+          details: "Mermaid · Bow · Metallic satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/e3/70/cf2fd0c18f60d52074de59c5c5d7e370.jpg",
+          alt: "The Azazie Doretta in black: a floor length metallic satin mermaid with a bow",
+          link: "https://www.azazie.com/products/azazie-doretta-black-mermaid-bow-metallic-satin-floor-length-bridesmaid-dress/24915762"
+        },
+        {
+          name: "Bondi",
+          brand: "Azazie",
+          details: "A-line · Bow · Stretch satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/cb/da/9464d85522784124ee6a4277782acbda.jpg",
+          alt: "The Azazie Bondi in black: a floor length stretch satin A-line with a bow",
+          link: "https://www.azazie.com/products/azazie-bondi-black-a-line-bow-stretch-satin-floor-length-bridesmaid-dress/241737"
+        },
+        {
+          name: "Seona",
+          brand: "Azazie",
+          details: "Mermaid · One shoulder · Stretch satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/35/d9/cb40b2101fc950f6853ece70fb5c35d9.jpg",
+          alt: "The Azazie Seona in black: a floor length stretch satin mermaid with one shoulder",
+          link: "https://www.azazie.com/products/azazie-seona-black-mermaid-one-shoulder-stretch-satin-floor-length-bridesmaid-dress/77930818"
+        }
+      ]
+    },
+    colors: {
+      eyebrow: "The Palette",
+      title: "Our Colors",
+      // The palette shown as one graphic: white and black grounds with greenery
+      // and antique gold layered in.
+      image: {
+        src: "assets/img/dayof/our-colors.png",
+        alt: "The wedding palette: white and black with a greenery green and an antique gold square layered over them"
+      },
+      statement: "Black and white with hints of greenery and notes of antique gold."
+    },
+    scheduleEyebrow: "The Order of the Day",
+    scheduleTitle: "Saturday",
+    // The getting-ready suite, first thing in the morning.
+    morning: {
+      src: "assets/img/venue/crestview-dressing-room.png",
+      alt: "The dressing room, lit vanity mirrors wrapping a long marble counter with flowers and brushes laid out",
+      caption: "The dressing room, where the morning begins"
+    },
     schedule: [
       {
         time: "4:00",
-        name: "Ceremony",
+        name: "The Ceremony",
         venue: "Central Community Church",
-        place: "Wichita, Kansas",
-        when: "4:00 PM",
-        map: mapFor("Central Community Church Wichita KS"),
+        place: "6100 W Maple St · Wichita, Kansas",
+        when: "Guests arrive at 3:30 PM",
+        map: mapFor("Central Community Church, 6100 W Maple St, Wichita, KS"),
         photo: {
           src: "assets/img/venue/central-community-interior.jpg",
           alt: "Inside Central Community Church, the vaulted sanctuary with a greenery wreath at the altar",
@@ -892,18 +973,21 @@ var DATA = {
         }
       },
       {
-        time: "6:00",
-        name: "Reception",
+        time: "5:30",
+        name: "Cocktail Hour",
         venue: "Crestview Country Club",
-        place: "Wichita, Kansas",
-        when: "6:00 PM",
-        map: mapFor("Crestview Country Club Wichita KS"),
+        place: "1000 N 127th St E · Wichita, Kansas",
+        when: "About a 25 minute drive from the church",
+        map: mapFor("Crestview Country Club, 1000 N 127th St E, Wichita, KS"),
         photo: {
           src: "assets/img/venue/crestview-entrance.png",
           alt: "The Crestview Country Club entrance in oil, the gold crest on white brick beside glowing doors",
           caption: "Crestview Country Club, for the reception"
         }
-      }
+      },
+      { time: "6:30", name: "Dinner & Toasts", when: "Crestview Country Club" },
+      { time: "8:00", name: "Dancing", when: "Crestview Country Club" },
+      { time: "10:30", name: "Send-Off", when: "Crestview Country Club" }
     ],
     // A look inside the reception ballroom, carried over from the main site.
     feature: {
@@ -911,38 +995,9 @@ var DATA = {
       alt: "The Crestview ballroom in oil, chandeliers over a patterned carpet and tall windows onto the course",
       caption: "Dinner and dancing under the lights at Crestview Country Club"
     },
-    // The getting-ready suite, first thing in the morning.
-    morning: {
-      src: "assets/img/venue/crestview-dressing-room.png",
-      alt: "The dressing room, lit vanity mirrors wrapping a long marble counter with flowers and brushes laid out",
-      caption: "The dressing room, where the morning begins"
-    },
     scheduleNote: "All times are subject to change",
-    colors: {
-      eyebrow: "The Palette",
-      title: "Our Colors",
-      // The palette shown as one graphic, in place of the swatch dots: white and
-      // black grounds with greenery and antique gold layered in.
-      image: {
-        src: "assets/img/dayof/our-colors.png",
-        alt: "The wedding palette: white and black with a greenery green and an antique gold square layered over them"
-      },
-      statement: "Black and white with hints of greenery and notes of antique gold."
-    },
-    attire: {
-      eyebrow: "Bridesmaids",
-      title: "What to Wear",
-      body: "Long black silk. The neckline and the cut are completely yours. The goal is simple: feel sexy, and choose a dress you will reach for again.",
-      // A grid of black dress options to spark the search. Any of these necklines
-      // and cuts work, so pick the one you will reach for again.
-      inspo: {
-        src: "assets/img/attire/bridesmaid-dress-options.jpeg",
-        alt: "A grid of fifteen long black bridesmaid dress options in silk and satin, every neckline and cut from off the shoulder to halter to strapless",
-        caption: "A few favorites to start from. Any of these necklines and cuts work."
-      }
-    },
     footerScript: "becoming bergkamp",
-    footerLine: "March 20, 2027"
+    footerLine: "Saturday, March 20th, 2027"
   },
 
   /* ----------------------------------------- BOARDWALK SHORTS (WIDGET) */

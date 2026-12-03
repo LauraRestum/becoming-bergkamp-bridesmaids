@@ -12,7 +12,7 @@
 
   Bump CACHE when shipping so clients pick up a new worker and drop the old art.
 */
-var CACHE = "bergkamp-v50";
+var CACHE = "bergkamp-v51";
 
 var SHELL = [
   "/",
@@ -23,12 +23,12 @@ var SHELL = [
   "/scripts/data.js",
   "/scripts/boardwalk.js",
   "/scripts/app.js",
-  "/fonts/RosalineRegular-9MErB.otf",
-  "/fonts/VintageGlamourRegular-ALX27.ttf",
-  "/fonts/VintageGlamourItalic-DO471.ttf",
-  "/fonts/HijrnotesPersonalUseOnly01-DXOD.ttf",
+  "/fonts/CormorantGaramond-Latin.woff2",
+  "/fonts/CormorantGaramond-Italic-Latin.woff2",
+  "/fonts/CormorantSC-SemiBold-Latin.woff2",
+  "/fonts/PinyonScript-Latin.woff2",
   "/assets/img/home/curtain.png",
-  "/assets/img/home/checkerboard.jpg",
+  "/assets/img/scene/course-grass.jpg",
   "/assets/img/venue/central-community-exterior.jpg",
   "/assets/img/venue/central-community-interior.jpg",
   "/assets/img/venue/st-rose-chapel.jpg",
@@ -36,7 +36,6 @@ var SHELL = [
   "/assets/img/venue/crestview-entrance.png",
   "/assets/img/venue/crestview-ballroom.png",
   "/assets/img/venue/crestview-dressing-room.png",
-  "/assets/img/attire/bridesmaid-dress-options.jpeg",
   "/assets/img/dayof/our-colors.png",
   "/assets/img/photos/house/river-club-aerial.jpg",
   "/assets/img/brand/sea-badge.jpg",

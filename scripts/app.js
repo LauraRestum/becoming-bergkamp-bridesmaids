@@ -152,22 +152,21 @@
 
 
   /* -------------------------------------------------- EDITORIAL THEME PIECES */
-  /* Home, The Day Before, and The Day Of share the main wedding site's look: a
-     near black ground, Rosaline serif, a newspaper masthead, and a link back to
-     the main site so the two stay interconnected. */
+  /* Home, Rehearsal Dinner, and The Day Of share the wedding invitation's look,
+     the same one the main wedding site wears: a dark ground, Cormorant Garamond,
+     spaced Cormorant SC labels, Pinyon Script, antique gold hairlines, and a link
+     back to the main site so the two stay interconnected. */
 
-  /* The newspaper masthead that crowns a sub page (The Day Before / Day Of). */
-  function edPageHead(kicker, headline, sub) {
+  /* The header that crowns a sub page (Rehearsal Dinner / The Day Of), in the
+     invitation's dress: a spaced small caps dateline, a script line in antique
+     gold and the page name in spaced capitals, over the golf course at dusk. */
+  function edPageHead(h) {
     return '<header class="ed-masthead reveal">' +
-      '<div class="ed-rule-top"></div>' +
-      '<div class="ed-dateline">' +
-        '<span class="l">Becoming Bergkamp</span>' +
-        '<span class="c">' + esc(kicker) + "</span>" +
-        '<span class="r">' + esc(sub) + "</span>" +
-      "</div>" +
-      '<div class="ed-rule-thin"></div>' +
-      '<h1 class="ed-masthead__title ed-masthead__title--page">' + esc(headline) + "</h1>" +
-      '<div class="ed-rule-thick"></div>' +
+      '<div class="ed-dateline">' + esc(h.dateline) + "</div>" +
+      (h.script ? '<div class="ed-masthead__script">' + esc(h.script) + "</div>" : "") +
+      '<h1 class="ed-masthead__title">' + esc(h.headline) + "</h1>" +
+      '<div class="ed-masthead__rule" aria-hidden="true"><span></span>' +
+        '<span class="om">&#10022;</span><span></span></div>' +
     "</header>";
   }
 
@@ -196,9 +195,9 @@
       return '<article class="ed-sched reveal">' +
         '<div class="time">' + esc(s.time) + "</div>" +
         "<div><h3>" + esc(s.name) + "</h3>" +
-          '<div class="venue">' + esc(s.venue) + "</div>" +
-          '<div class="place">' + esc(s.place) + "</div>" +
-          '<div class="when">' + esc(s.when) + "</div></div>" +
+          (s.venue ? '<div class="venue">' + esc(s.venue) + "</div>" : "") +
+          (s.place ? '<div class="place">' + esc(s.place) + "</div>" : "") +
+          (s.when ? '<div class="when">' + esc(s.when) + "</div>" : "") + "</div>" +
         (s.photo ? edFigure(s.photo, "ed-figure--inline") : "") +
         (s.map ? '<div class="map-full">' + mapBlock(s.map, s.venue) + "</div>" : "") +
       "</article>";
@@ -210,8 +209,8 @@
     var site = DATA.mainSite;
     return '<footer class="ed-foot reveal">' +
       contactList() +
-      '<div class="mono">LBR &middot; WJB</div>' +
       '<div class="sub">' + esc(script) + "</div>" +
+      '<div class="mono">LBR &middot; WJB</div>' +
       '<a class="ed-sitelink" href="' + esc(site.url) + '" target="_blank" rel="noopener">' +
         esc(site.label) + " &#8599;</a>" +
       '<div class="credit">' + esc(line) + "</div>" +
@@ -222,56 +221,59 @@
   function renderHome() {
     var d = DATA.home;
     var site = DATA.mainSite;
-    var chapters = ["Chapter I", "Chapter II", "Chapter III"];
 
-    var rows = d.cards.map(function (c, i) {
-      return '<a class="ed-portal reveal" href="' + esc(c.route) + '">' +
-        '<span class="ed-portal__num">' + (chapters[i] || "") + "</span>" +
-        '<span class="ed-portal__tag">' + esc(c.tag) + "</span>" +
+    function portal(c) {
+      return '<a class="ed-portal' + (c.past ? " ed-portal--past" : "") + ' reveal" href="' +
+          esc(c.route) + '">' +
+        '<span class="ed-portal__num">' + esc(c.chapter || "") + "</span>" +
         "<h3>" + esc(c.title) + "</h3>" +
+        '<span class="ed-portal__tag">' + esc(c.tag) + "</span>" +
         "<p>" + esc(c.subtitle) + "</p>" +
         '<span class="ed-portal__arrow">Enter &rarr;</span></a>';
-    }).join("");
+    }
 
-    // a fourth portal that crosses over to the main wedding website
+    // The wedding weekend first, then the main wedding website, then anything
+    // marked "past" (the bachelorette trip) at the very end of the row.
+    var current = d.cards.filter(function (c) { return !c.past; }).map(portal).join("");
+    var past = d.cards.filter(function (c) { return c.past; }).map(portal).join("");
+
     var mainPortal =
       '<a class="ed-portal ed-portal--main reveal" href="' + esc(site.url) +
         '" target="_blank" rel="noopener">' +
         '<span class="ed-portal__num">The Full Story</span>' +
-        '<span class="ed-portal__tag">laura &amp; william</span>' +
         "<h3>The Wedding Website</h3>" +
-        "<p>Our story, the ceremony, travel, the wedding party, the honeymoon, and the RSVP. Everything for the big day.</p>" +
+        '<span class="ed-portal__tag">Laura &amp; William</span>' +
+        "<p>Our story, the ceremony, travel, the wedding party and the RSVP. Everything for the big day.</p>" +
         '<span class="ed-portal__arrow">Visit the site &#8599;</span></a>';
 
-    // The hero leads with the full curtain projection at the top, shown edge to
-    // edge so "The Bergkamps" reads clearly. Its lit floor feathers into a warm
-    // dance floor that carries down to the bottom, where the one line "Laura's
-    // Bridal Party" sits in display type. The curtain is set as a CSS background
-    // (path from data.js) and labelled for screen readers.
-    var curtainCorner = (d.curtain && d.curtain.image)
+    // The curtain projection leads the hero, set as a CSS background (path from
+    // data.js) and labelled for screen readers. It feathers into the dark ground.
+    var curtain = (d.curtain && d.curtain.image)
       ? '<div class="home-hero__curtain" role="img" aria-label="' + esc(d.curtain.alt) +
           '" style="background-image:url(&quot;' + esc(d.curtain.image) + '&quot;)"></div>'
       : "";
 
-    // The checkerboard the bride dropped in, run as the backdrop behind the
-    // option buttons. It feathers in at the top so the section heading stays on
-    // clean paper and the checks read behind the buttons.
-    var portalsBg = (d.checkerboard && d.checkerboard.image)
+    // The golf course at dusk, faint behind the option buttons.
+    var portalsBg = (d.backdrop && d.backdrop.image)
       ? '<div class="home-portals__bg" aria-hidden="true" style="background-image:url(&quot;' +
-          esc(d.checkerboard.image) + '&quot;)"></div>'
+          esc(d.backdrop.image) + '&quot;)"></div>'
       : "";
 
     el("view-home").innerHTML =
       '<section class="home-hero reveal">' +
-        curtainCorner +
+        curtain +
+        (d.eyebrow ? '<div class="home-hero__eyebrow">' + esc(d.eyebrow) + "</div>" : "") +
         '<h1 class="home-hero__title">' + esc(d.title) + "</h1>" +
+        '<div class="home-hero__rule" aria-hidden="true"></div>' +
+        (d.date ? '<div class="home-hero__date">' + esc(d.date) + "</div>" : "") +
+        (d.place ? '<div class="home-hero__place">' + esc(d.place) + "</div>" : "") +
       "</section>" +
       '<section class="ed-portals home-portals">' +
         portalsBg +
         '<div class="home-portals__in">' +
           '<div class="ed-kicker reveal">The Weekend, In Parts</div>' +
           '<h2 class="ed-h reveal">Where To Begin</h2>' +
-          '<div class="ed-portal-grid">' + rows + mainPortal + "</div>" +
+          '<div class="ed-portal-grid">' + current + mainPortal + past + "</div>" +
         "</div>" +
       "</section>" +
       edFoot(d.footerScript, d.footerLine);
@@ -960,19 +962,46 @@
     }
   }
 
-  /* -------------------------------------------------- DAY BEFORE / OF */
+  /* -------------------------------------------------- REHEARSAL / DAY OF */
+  /* The Rehearsal Dinner page lives at #/day-before so older links still land. */
   function renderDayBefore() {
     var d = DATA.dayBefore;
     el("view-day-before").innerHTML =
-      edPageHead(d.hero.kicker, d.hero.headline, d.hero.subtitle) +
+      edPageHead(d.hero) +
       '<section class="ed-schedule reveal">' + edSchedule(d.schedule) + "</section>" +
       edFoot(d.footerScript, d.footerLine);
+  }
+
+  /* The dress options: a photo, the name, a few words and a link to shop it.
+     If a photo cannot load, the card shows the dress name in script instead. */
+  function dressOptionsHTML(dr) {
+    if (!dr || !dr.options || !dr.options.length) return "";
+    var numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    var cards = dr.options.map(function (o, i) {
+      return '<a class="ed-dress reveal" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
+        '<span class="ed-dress__frame">' +
+          '<img src="' + esc(o.image) + '" alt="' + esc(o.alt || o.name) + '" loading="lazy" ' +
+            'decoding="async" referrerpolicy="no-referrer" ' +
+            'onerror="this.parentNode.parentNode.classList.add(\'ed-dress--noimg\')">' +
+          '<span class="ed-dress__fallback" aria-hidden="true">' + esc(o.name) + "</span>" +
+          '<span class="ed-dress__num">No. ' + (numerals[i] || i + 1) + "</span>" +
+        "</span>" +
+        '<span class="ed-dress__name">' + esc((o.brand ? o.brand + " " : "") + o.name) + "</span>" +
+        '<span class="ed-dress__details">' + esc(o.details || "") + "</span>" +
+        '<span class="ed-dress__shop">' + esc(dr.shopLabel || "Shop") + " &#8599;</span>" +
+      "</a>";
+    }).join("");
+    return '<section class="ed-dresses">' +
+      '<div class="ed-kicker reveal">' + esc(dr.eyebrow) + "</div>" +
+      '<h2 class="ed-h reveal">' + esc(dr.title) + "</h2>" +
+      '<div class="ed-dress-grid">' + cards + "</div>" +
+      (dr.note ? '<p class="ed-dress-note reveal">' + esc(dr.note) + "</p>" : "") +
+    "</section>";
   }
 
   function renderDayOf() {
     var d = DATA.dayOf;
     var colors = d.colors;
-    var headline = Array.isArray(d.hero.headline) ? d.hero.headline.join("") : d.hero.headline;
     var colorPalette = colors.image
       ? '<img class="ed-colors__img" src="' + esc(colors.image.src) + '" alt="' +
           esc(colors.image.alt || "") + '" loading="lazy" decoding="async">'
@@ -981,28 +1010,31 @@
         }).join("") + "</div>";
 
     el("view-day-of").innerHTML =
-      edPageHead(d.hero.kicker, headline, d.hero.subtitle) +
+      edPageHead(d.hero) +
       (d.hero.image
         ? edFigure({ src: d.hero.image, alt: d.hero.imageAlt }, "ed-figure--bleed")
         : "") +
-      (d.morning ? edFigure(d.morning) : "") +
-      '<section class="ed-schedule reveal">' + edSchedule(d.schedule) + "</section>" +
-      '<div class="ed-sched-note reveal">' + esc(d.scheduleNote) + "</div>" +
-      (d.feature ? edFigure(d.feature) : "") +
-      edOrnament() +
+      '<section class="ed-attire reveal">' +
+        '<div class="ed-kicker">' + esc(d.attire.eyebrow) + "</div>" +
+        '<h2 class="ed-h">' + esc(d.attire.title) + "</h2>" +
+        '<p class="body">' + esc(d.attire.body) + "</p>" +
+      "</section>" +
+      dressOptionsHTML(d.dresses) +
       '<section class="ed-colors reveal">' +
         '<div class="ed-kicker">' + esc(colors.eyebrow) + "</div>" +
         '<h2 class="ed-h">' + esc(colors.title) + "</h2>" +
         colorPalette +
         '<p class="statement">' + esc(colors.statement) + "</p>" +
       "</section>" +
-      '<section class="ed-attire reveal">' +
-        '<div class="ed-kicker">' + esc(d.attire.eyebrow) + "</div>" +
-        '<h2 class="ed-h">' + esc(d.attire.title) + "</h2>" +
-        '<p class="body">' + esc(d.attire.body) + "</p>" +
-        (d.attire.tag ? '<span class="tag">' + esc(d.attire.tag) + "</span>" : "") +
-        (d.attire.inspo ? edFigure(d.attire.inspo) : "") +
-      "</section>" +
+      '<div class="ed-day-head">' +
+        '<div class="ed-kicker reveal">' + esc(d.scheduleEyebrow) + "</div>" +
+        '<h2 class="ed-h reveal">' + esc(d.scheduleTitle) + "</h2>" +
+      "</div>" +
+      (d.morning ? edFigure(d.morning) : "") +
+      '<section class="ed-schedule reveal">' + edSchedule(d.schedule) + "</section>" +
+      '<div class="ed-sched-note reveal">' + esc(d.scheduleNote) + "</div>" +
+      (d.feature ? edFigure(d.feature) : "") +
+      edOrnament() +
       edFoot(d.footerScript, d.footerLine);
   }
 
@@ -1188,8 +1220,8 @@
     return h;
   }
 
-  // Home, The Day Before, and The Day Of wear the dark, serif, newspaper theme
-  // that echoes the main wedding site. The Bachelorette keeps its own SEA brand.
+  // Home, Rehearsal Dinner, and The Day Of wear the invitation look that the
+  // main wedding site uses. The Bachelorette keeps its own SEA brand.
   var EDITORIAL_ROUTES = { "/home": 1, "/day-before": 1, "/day-of": 1 };
 
   function route() {
@@ -1201,11 +1233,9 @@
       if (v) v.classList.toggle("is-active", ROUTES[key] === viewId);
     });
 
-    // swap the page theme for the active route (only the dark routes get it).
-    // Home wears the light variant: the same editorial dress flipped to black
-    // on white, so it favors white while The Day Before and The Day Of stay dark.
+    // Home, Rehearsal Dinner and The Day Of all wear the invitation's dress:
+    // the dark ground, Cormorant and Pinyon Script, antique gold hairlines.
     document.body.classList.toggle("theme-editorial", !!EDITORIAL_ROUTES[r]);
-    document.body.classList.toggle("theme-light", r === "/home");
     // The Bachelorette keeps its SEA brand. A nautical dress on the top bar so
     // the wordmark fits the trip rather than reading like the wedding masthead.
     document.body.classList.toggle("theme-sea", r === "/bachelorette");
