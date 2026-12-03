@@ -29,12 +29,15 @@ before making structural changes.
      with the invitation's faces: **Cormorant Garamond** for reading,
      **Cormorant SC SemiBold** for spaced labels, and **Pinyon Script** (the web
      stand in for the invitation's script) for script lines such as "Bergkamp"
-     and the page headers. Laura asked for it to lean into white and feel a
-     little more feminine: a white ground (#ffffff) with ink type (#15120e),
-     antique gold hairlines, touches of greenery, and arched photo frames on the
-     dresses and the church. Black stays for the menu, the palette band and the
-     Wedding Website button. On Home the page buttons sit over the right side of
-     the curtain photo, because "The Bergkamps" projection is on its left.
+     and the page headers. Laura asked for a happy medium of black and white,
+     a little feminine: black bands (#15120e, ivory type, gold and sage accents)
+     for the top bar, the page headers, the palette band, the sign-off and the
+     menu, with the reading in between on white (#ffffff) with ink type, antique
+     gold hairlines, touches of greenery, and arched photo frames on the dresses
+     and the church. Do not drop the black. On Home the page buttons sit over the
+     right side of the curtain photo, because "The Bergkamps" projection is on
+     its left. The dresses are ideas Laura likes, not required picks, and the
+     page says so.
      Laura approved the script face for these routes.
      This is scoped to `body.theme-editorial` (set by the router) and the self
      hosted faces in `fonts/`. The **Bachelorette view is never touched** and

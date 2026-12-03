@@ -958,7 +958,7 @@
       edFoot(d.footerScript, d.footerLine);
   }
 
-  /* The dress options: a photo, the name, a few words and a link to shop it.
+  /* The dress ideas: a photo, the name, a few words and a link to shop it.
      If a photo cannot load, the card shows the dress name in script instead. */
   function dressOptionsHTML(dr) {
     if (!dr || !dr.options || !dr.options.length) return "";
@@ -980,6 +980,7 @@
     return '<section class="ed-dresses">' +
       '<div class="ed-kicker reveal">' + esc(dr.eyebrow) + "</div>" +
       '<h2 class="ed-h reveal">' + esc(dr.title) + "</h2>" +
+      (dr.intro ? '<p class="ed-dress-intro reveal">' + esc(dr.intro) + "</p>" : "") +
       '<div class="ed-dress-grid">' + cards + "</div>" +
       (dr.note ? '<p class="ed-dress-note reveal">' + esc(dr.note) + "</p>" : "") +
     "</section>";

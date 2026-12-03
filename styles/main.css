@@ -2293,6 +2293,9 @@ body.theme-editorial {
   --ed-gold:      #b8964f;            /* antique gold, for lines and script */
   --ed-gold-ink:  #8a6a2c;            /* antique gold, for small type on white */
   --ed-green:     #4A7A4E;            /* greenery */
+  --ed-night:     #15120e;            /* the invitation's black, for the bands */
+  --ed-gold-lt:   #c8a96a;            /* antique gold on black */
+  --ed-sage:      #9dbb93;            /* greenery on black */
   --ed-rule:      rgba(21,18,14,.16);
   --ed-rule-soft: rgba(21,18,14,.08);
   --ed-serif:     'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -2309,11 +2312,15 @@ body.theme-editorial :focus-visible { outline-color: var(--ed-gold-ink); }
 /* the faintest tooth on paper */
 body.theme-editorial .grain { mix-blend-mode: multiply; opacity: .025; }
 
-/* top bar: white glass with the one line title from the invitation,
+/* Black and white in balance: black bands frame each page (the top bar, the
+   page header, the palette and the sign-off) and the reading in between sits
+   on white. */
+
+/* top bar: black, with the one line title from the invitation,
    BECOMING in spaced small caps and Bergkamp in gold script */
 body.theme-editorial .topbar {
-  background: rgba(255,255,255,.88);
-  border-bottom: .5px solid var(--ed-rule-soft);
+  background: rgba(21,18,14,.95);
+  border-bottom: .5px solid rgba(200,169,106,.3);
 }
 body.theme-editorial .wordmark {
   display: flex; align-items: center; justify-content: center; gap: .55em;
@@ -2321,7 +2328,7 @@ body.theme-editorial .wordmark {
   font-weight: 600;
   font-size: 12px;
   letter-spacing: .36em;
-  color: var(--ed-ink);
+  color: var(--ed-ivory);
 }
 body.theme-editorial .wordmark .gold {
   font-family: var(--ed-script);
@@ -2330,11 +2337,11 @@ body.theme-editorial .wordmark .gold {
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--ed-gold);
+  color: var(--ed-gold-lt);
   transform: translateY(2px);
 }
-body.theme-editorial .hamburger span { background: var(--ed-ink); height: 1.5px; }
-body.theme-editorial .shellglyph { color: var(--ed-gold); }
+body.theme-editorial .hamburger span { background: var(--ed-ivory); height: 1.5px; }
+body.theme-editorial .shellglyph { color: var(--ed-gold-lt); }
 
 /* the slide in menu stays black, the black half of black and white */
 body.theme-editorial .drawer { background: #15120e; color: #f1ead8; }
@@ -2407,15 +2414,16 @@ body.theme-editorial .map-embed {
 .ed-masthead {
   position: relative;
   text-align: center;
-  padding: clamp(40px, 10vw, 76px) 22px clamp(30px, 7vw, 48px);
-  background: linear-gradient(to bottom, var(--ed-bg-2) 0%, var(--ed-bg) 100%);
+  padding: clamp(40px, 10vw, 76px) 22px clamp(40px, 9vw, 60px);
+  background: var(--ed-night);
+  color: var(--ed-ivory);
 }
 .ed-dateline {
   font-family: var(--ed-label);
   font-weight: 600;
   font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
   line-height: 1.9;
-  color: var(--ed-faint);
+  color: rgba(241,234,216,.62);
   max-width: 22em; margin: 0 auto;
 }
 .ed-masthead__script {
@@ -2423,7 +2431,7 @@ body.theme-editorial .map-embed {
   font-weight: 400;
   font-size: clamp(56px, 16vw, 100px);
   line-height: 1.12;
-  color: var(--ed-gold);
+  color: var(--ed-gold-lt);
   margin-top: clamp(12px, 4vw, 22px);
 }
 .ed-masthead__title {
@@ -2433,15 +2441,15 @@ body.theme-editorial .map-embed {
   line-height: 1.25;
   letter-spacing: .16em !important;
   text-transform: uppercase;
-  color: var(--ed-ink);
+  color: var(--ed-ivory);
   margin-top: 4px;
 }
 .ed-masthead__rule {
   display: flex; align-items: center; justify-content: center; gap: 14px;
   margin-top: clamp(20px, 6vw, 32px);
 }
-.ed-masthead__rule span:not(.om) { width: 64px; height: .5px; background: var(--ed-gold); }
-.ed-masthead__rule .om { color: var(--ed-green); font-size: 9px; }
+.ed-masthead__rule span:not(.om) { width: 64px; height: .5px; background: var(--ed-gold-lt); }
+.ed-masthead__rule .om { color: var(--ed-sage); font-size: 9px; }
 
 /* -------------------------------------------- ORNAMENT RULE */
 .ed-orn {
@@ -2640,7 +2648,7 @@ body.theme-editorial .ed-sched h3 {
   margin-top: 12px;
 }
 /* the Day Of opener: the church framed in a soft arch, like a chapel window */
-.ed-figure--arch { margin-top: 0; }
+.ed-figure--arch { margin-top: clamp(40px, 9vw, 60px); }
 .ed-figure--arch img {
   width: min(74%, 380px); margin: 0 auto;
   aspect-ratio: 4 / 5;
@@ -2670,11 +2678,23 @@ body.theme-editorial .ed-sched h3 {
   margin: 16px auto 0; max-width: 26em;
 }
 .ed-dresses { max-width: 980px; margin: 0 auto; padding: clamp(40px, 9vw, 64px) 16px 0; }
+.ed-dress-intro {
+  font-family: var(--ed-serif); font-style: italic;
+  font-size: 19px; line-height: 1.6;
+  color: var(--ed-soft);
+  text-align: center; max-width: 24em; margin: 14px auto 0;
+}
+/* flex rather than grid, so an odd last dress sits centered */
 .ed-dress-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 34px 14px;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 34px 14px;
   margin-top: clamp(26px, 6vw, 40px);
 }
-@media (min-width: 760px) { .ed-dress-grid { grid-template-columns: repeat(3, 1fr); gap: 44px 22px; } }
+.ed-dress-grid > .ed-dress { width: calc((100% - 14px) / 2); }
+@media (min-width: 760px) {
+  .ed-dress-grid { gap: 44px 22px; }
+  .ed-dress-grid > .ed-dress { width: calc((100% - 44px) / 3); }
+}
 .ed-dress {
   display: flex; flex-direction: column; align-items: center;
   text-align: center; text-decoration: none; color: var(--ed-ink);
@@ -2767,34 +2787,37 @@ body.theme-editorial .ed-colors .ed-h { color: #f1ead8; }
 .ed-foot {
   text-align: center;
   padding: clamp(60px, 13vw, 104px) 22px clamp(46px, 10vw, 76px);
+  margin-top: clamp(40px, 9vw, 64px);
+  background: var(--ed-night);
+  color: var(--ed-ivory);
 }
 .ed-foot .sub {
   font-family: var(--ed-script);
   font-size: clamp(40px, 11vw, 56px); line-height: 1.2;
-  color: var(--ed-ink);
+  color: var(--ed-ivory);
 }
 .ed-foot .mono {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 13px; letter-spacing: .42em;
-  color: var(--ed-gold-ink);
+  color: var(--ed-gold-lt);
   margin-top: 14px;
 }
 .ed-sitelink {
   display: inline-flex; align-items: center; gap: 9px;
   margin-top: 30px; padding: 15px 30px;
-  background: var(--ed-ink);
+  background: #fff;
   border: 0;
   font-family: var(--ed-label); font-weight: 600;
   font-size: 11px; letter-spacing: .32em; text-transform: uppercase;
-  color: #fff; text-decoration: none;
+  color: var(--ed-ink); text-decoration: none;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
-@media (hover: hover) { .ed-sitelink:hover { background: var(--ed-gold-ink); } }
-.ed-sitelink:active { background: var(--ed-gold-ink); }
+@media (hover: hover) { .ed-sitelink:hover { background: var(--ed-gold-lt); } }
+.ed-sitelink:active { background: var(--ed-gold-lt); }
 .ed-foot .credit {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 9px; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--ed-faint);
+  color: rgba(241,234,216,.55);
   margin-top: 28px;
 }
 
@@ -2802,33 +2825,33 @@ body.theme-editorial .ed-colors .ed-h { color: #f1ead8; }
 body.theme-editorial .contacts { margin-bottom: clamp(48px, 11vw, 72px); }
 body.theme-editorial .contacts__eyebrow {
   font-family: var(--ed-label); font-weight: 600; letter-spacing: .36em;
-  color: var(--ed-gold-ink); opacity: 1;
+  color: var(--ed-gold-lt); opacity: 1;
 }
 body.theme-editorial .contacts__title {
   font-family: var(--ed-label); font-weight: 600;
   font-size: clamp(22px, 6vw, 30px);
   letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
-  color: var(--ed-ink);
+  color: var(--ed-ivory);
 }
-body.theme-editorial .contact { border-top-color: var(--ed-rule); }
-body.theme-editorial .contact:last-child { border-bottom-color: var(--ed-rule); }
+body.theme-editorial .contact { border-top-color: rgba(241,234,216,.16); }
+body.theme-editorial .contact:last-child { border-bottom-color: rgba(241,234,216,.16); }
 body.theme-editorial .contact__name {
   font-family: var(--ed-serif); font-weight: 500;
   font-size: 21px;
-  color: var(--ed-ink);
+  color: var(--ed-ivory);
 }
 body.theme-editorial .contact__role {
   font-family: var(--ed-label); font-weight: 600;
   font-size: 10px; letter-spacing: .24em;
-  color: var(--ed-gold-ink);
+  color: var(--ed-gold-lt);
 }
 body.theme-editorial .contact__num {
   font-family: var(--ed-serif); font-weight: 500;
   font-size: 18px;
-  color: var(--ed-green);
+  color: var(--ed-sage);
 }
-@media (hover: hover) { body.theme-editorial .contact__num:hover { color: var(--ed-gold-ink); } }
-body.theme-editorial .contact__num:active { color: var(--ed-gold-ink); }
+@media (hover: hover) { body.theme-editorial .contact__num:hover { color: var(--ed-gold-lt); } }
+body.theme-editorial .contact__num:active { color: var(--ed-gold-lt); }
 
 /* drawer link out to the main wedding site */
 .drawer__link--ext { margin-top: 12px; border-top: 1px solid rgba(227,207,156,.22); }

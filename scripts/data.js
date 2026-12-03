@@ -881,14 +881,16 @@ var DATA = {
     attire: {
       eyebrow: "Bridesmaids",
       title: "What to Wear",
-      body: "Long, black and plain, with no patterns. Pick the dress below that you feel best in. Matching another bridesmaid is completely fine."
+      body: "Long, black and plain, with no patterns. Skip boning and busy necklines like shoulder bows. Wear the one you feel best in, and matching another bridesmaid is completely fine."
     },
-    /* The dress options. To add one, copy an entry and change the name, the
-       details, the photo and the link. Photos load straight from Azazie. */
+    /* Dress ideas Laura likes. They are ideas, not the only choices. To add one,
+       copy an entry and change the name, the details, the photo and the link.
+       Photos load straight from Azazie. */
     dresses: {
-      eyebrow: "The Options",
-      title: "Pick Your Dress",
-      note: "Each one is made to order, so check the shipping time on Azazie when you order.",
+      eyebrow: "Some Ideas",
+      title: "Dresses I Love",
+      intro: "You don't have to choose from these exact ones. They're just a few ideas I love.",
+      note: "If you order one of these, each is made to order, so check the shipping time on Azazie.",
       shopLabel: "Shop on Azazie",
       options: [
         {
@@ -930,6 +932,30 @@ var DATA = {
           image: "https://cdn-1.azazie.com/upimg/s600/35/d9/cb40b2101fc950f6853ece70fb5c35d9.jpg",
           alt: "The Azazie Seona in black: a floor length stretch satin mermaid with one shoulder",
           link: "https://www.azazie.com/products/azazie-seona-black-mermaid-one-shoulder-stretch-satin-floor-length-bridesmaid-dress/77930818"
+        },
+        {
+          name: "Rylina",
+          brand: "Azazie",
+          details: "Mermaid · Metallic satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/30/7b/da6bba170f3f23bd6459d08f37a9307b.jpg",
+          alt: "The Azazie Rylina in black: a floor length metallic satin mermaid",
+          link: "https://www.azazie.com/products/azazie-rylina-black-mermaid-metallic-satin-floor-length-bridesmaid-dress/79306889"
+        },
+        {
+          name: "Madelyn",
+          brand: "Azazie",
+          details: "Mermaid · Convertible one shoulder · Stretch satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/1d/fe/5623de47dca95ddb59231d7bf32a1dfe.jpg",
+          alt: "The Azazie Madelyn in black: a floor length stretch satin mermaid with one shoulder",
+          link: "https://www.azazie.com/products/azazie-madelyn-black-mermaid-one-shoulder-stretch-satin-floor-length-bridesmaid-dress/36412521"
+        },
+        {
+          name: "Lainey",
+          brand: "Azazie",
+          details: "A-line · Pockets · Stretch satin",
+          image: "https://cdn-1.azazie.com/upimg/s600/18/27/4a70212073a53cc57756c019e61f1827.jpg",
+          alt: "The Azazie Lainey in black: a floor length stretch satin A-line with pockets",
+          link: "https://www.azazie.com/products/azazie-lainey-black-a-line-stretch-satin-floor-length-bridesmaid-dress-with-pockets/44179294"
         }
       ]
     },
