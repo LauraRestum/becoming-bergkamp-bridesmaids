@@ -839,15 +839,10 @@ var DATA = {
       {
         time: "4:00",
         name: "Blessing Ceremony",
-        venue: "The Chapel at Saint Rose Mount Vernon",
-        place: "Cheney, Kansas",
+        venue: "Church of the Magdalen",
+        place: "Wichita, Kansas",
         when: "4:00 PM",
-        map: mapFor("Saint Rose Mount Vernon Cheney KS"),
-        photo: {
-          src: "assets/img/venue/st-rose-chapel.jpg",
-          alt: "The Saint Rose Mount Vernon chapel at sunset and its altar inside",
-          caption: "The Chapel at Saint Rose Mount Vernon, for the blessing"
-        }
+        map: mapFor("Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206")
       },
       {
         time: "After",
