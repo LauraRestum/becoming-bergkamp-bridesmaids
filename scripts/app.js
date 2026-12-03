@@ -962,7 +962,7 @@
      If a photo cannot load, the card shows the dress name in script instead. */
   function dressOptionsHTML(dr) {
     if (!dr || !dr.options || !dr.options.length) return "";
-    var numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    var numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"];
     var cards = dr.options.map(function (o, i) {
       return '<a class="ed-dress reveal" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
         '<span class="ed-dress__frame">' +

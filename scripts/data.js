@@ -891,7 +891,7 @@ var DATA = {
       eyebrow: "Some Ideas",
       title: "Dresses I Love",
       intro: "No need to pick one of these exact dresses. They're just a few I love, to help you find yours.",
-      note: "If you fall for one of the Azazie dresses, they're made to order, so check the shipping time before you buy.",
+      note: "The Azazie and Revelry dresses are made to order, so check the shipping time before you buy.",
       shopLabel: "Shop on Azazie",
       options: [
         {
@@ -975,6 +975,51 @@ var DATA = {
           alt: "The Show Me Your Mumu Jasmine in black luxe satin, a bias cut halter maxi with a high neck and an open back",
           link: "https://showmeyourmumu.com/collections/mumu-weddings-black-bridesmaid-dresses/products/jasmine-halter-maxi-dress-black-luxe-satin",
           shopLabel: "Shop on Mumu"
+        },
+        {
+          name: "Kira",
+          brand: "Birdy Grey",
+          details: "One shoulder · Mermaid · Shiny satin",
+          image: "assets/img/dresses/birdy-kira.jpg",
+          alt: "The Birdy Grey Kira in black shiny satin, a one shoulder mermaid gown with a high front slit",
+          link: "https://www.birdygrey.com/products/kira-shiny-satin-dress-black",
+          shopLabel: "Shop on Birdy Grey"
+        },
+        {
+          name: "Monica",
+          brand: "Birdy Grey",
+          details: "Twist halter · A-line · Shiny satin",
+          image: "assets/img/dresses/birdy-monica.jpg",
+          alt: "The Birdy Grey Monica in black shiny satin, an A-line gown with a twisted halter neck, a small keyhole and a front slit",
+          link: "https://www.birdygrey.com/products/monica-shiny-satin-dress-black",
+          shopLabel: "Shop on Birdy Grey"
+        },
+        {
+          name: "Amaya",
+          brand: "Revelry",
+          details: "Cowl halter · Mermaid · Charmeuse satin",
+          image: "https://shoprevelry.com/cdn/shop/files/amaya-satin-dress_black_01_8552f43d-1a03-41db-8e61-b7ac997ab287.jpg?v=1790054263&width=1200",
+          alt: "The Revelry Amaya in black charmeuse satin, a fitted mermaid gown with a draped cowl halter neckline",
+          link: "https://shoprevelry.com/products/amaya-satin-dress-made-to-order-black",
+          shopLabel: "Shop on Revelry"
+        },
+        {
+          name: "Sabrina",
+          brand: "Revelry",
+          details: "Cowl neck · Draped sash · Charmeuse satin",
+          image: "https://shoprevelry.com/cdn/shop/files/sabrina-satin-dress_black_01.jpg?v=1790964023&width=1200",
+          alt: "The Revelry Sabrina in black charmeuse satin, a slip gown with a cowl neckline, thin straps, a draped sash off one shoulder and a long scarf at the other",
+          link: "https://shoprevelry.com/products/sabrina-satin-dress-black",
+          shopLabel: "Shop on Revelry"
+        },
+        {
+          name: "Samantha",
+          brand: "Revelry",
+          details: "Double cowl · Slip · Charmeuse satin",
+          image: "https://shoprevelry.com/cdn/shop/files/samantha-satin-dress_black_01.jpg?v=1790887976&width=1200",
+          alt: "The Revelry Samantha in black charmeuse satin, a fitted slip gown with a double cowl neckline and shoulder straps",
+          link: "https://shoprevelry.com/products/samantha-satin-dress-black",
+          shopLabel: "Shop on Revelry"
         }
       ]
     },
