@@ -881,7 +881,7 @@ var DATA = {
     attire: {
       eyebrow: "Bridesmaids",
       title: "What to Wear",
-      body: "Long, black and plain, with no patterns. Skip boning and busy necklines like shoulder bows. Wear the one you feel best in, and matching another bridesmaid is completely fine."
+      body: "Choose a long black dress that makes you feel beautiful. Keep it simple: no patterns, no boning, and nothing busy at the neckline, like shoulder bows. Matching another bridesmaid is completely fine."
     },
     /* Dress ideas Laura likes. They are ideas, not the only choices. To add one,
        copy an entry and change the name, the details, the photo and the link.
@@ -889,8 +889,8 @@ var DATA = {
     dresses: {
       eyebrow: "Some Ideas",
       title: "Dresses I Love",
-      intro: "You don't have to choose from these exact ones. They're just a few ideas I love.",
-      note: "If you order one of these, each is made to order, so check the shipping time on Azazie.",
+      intro: "No need to pick one of these exact dresses. They're just a few I love, to help you find yours.",
+      note: "If you fall for one of these, they're made to order, so check Azazie's shipping time before you buy.",
       shopLabel: "Shop on Azazie",
       options: [
         {
