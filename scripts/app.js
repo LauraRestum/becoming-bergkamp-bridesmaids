@@ -835,7 +835,7 @@
     // Hairline framed, no box, so they stay editorial rather than card-heavy.
     function homeNote(n, cls) {
       if (!n) return "";
-      return '<div class="homenote ' + cls + ' reveal">' +
+      return '<div class="homenote ' + cls + ' reveal" id="note-' + cls + '">' +
         (n.eyebrow ? '<span class="eyebrow">' + esc(n.eyebrow) + "</span>" : "") +
         (n.title ? "<h2>" + esc(n.title) + "</h2>" : "") +
         (n.note ? '<p class="note">' + esc(n.note) + "</p>" : "") +
@@ -1198,6 +1198,206 @@
     });
   }
 
+  /* -------------------------------------------------- FIND ANYTHING */
+  /* The search button in the top bar (and the first line of the menu) opens a
+     sheet that lists every detail people go looking for: the house, flights,
+     each night with what to wear, the rehearsal and day of schedules, the
+     dresses, the colors and everyone's numbers. Typing narrows the list.
+     Tapping a line goes to its page, opens a folded day if it sits inside one,
+     and glows on the spot. Everything is built from data.js, so it stays in
+     step with the pages on its own. */
+  function finderItems() {
+    var items = [];
+    function add(group, title, sub, go, words) {
+      items.push({ group: group, title: title, sub: sub || "", go: go,
+        text: [group, title, sub, words || ""].join(" ").toLowerCase() });
+    }
+    var b = DATA.bachelorette;
+    if (b) {
+      var G = "Bachelorette Trip";
+      var labels = {};
+      (b.jump || []).forEach(function (j) { labels[j.anchor] = j.label; });
+      if (b.house) add(G, b.house.title, b.house.address,
+        { route: "/bachelorette", sel: "#house" }, "house address where staying home base stay pawleys island maps directions");
+      if (b.travelDetails) add(G, "Flights & " + b.travelDetails.title, "Who is booked, flight options and links to book",
+        { route: "/bachelorette", sel: "#travel" }, "flight flights plane airport airline book booked booking dates southwest american");
+      if (b.travel) add(G, b.travel.title, "Airport pickup, the minivan and the cars at the house",
+        { route: "/bachelorette", sel: "#note-travel" }, "airport ride pickup pick up driver uber minivan car cars getting there " + b.travel.note);
+      if (b.packing) add(G, b.packing.title, b.packing.note,
+        { route: "/bachelorette", sel: "#note-packing" }, "pack packing bring luggage suitcase towels sunscreen shampoo");
+      (b.days || []).forEach(function (d) {
+        add(G, (labels[d.id] ? labels[d.id] : d.title), d.wear ? "Wear: " + d.wear : (d.hook || ""),
+          { route: "/bachelorette", sel: "#" + d.id },
+          [d.title, d.label, d.hook, d.vibe, d.wear, "outfit wear dress code what to wear plan schedule night day"].join(" "));
+      });
+    }
+    var rd = DATA.dayBefore;
+    if (rd && rd.schedule) {
+      rd.schedule.forEach(function (it, i) {
+        add(rd.hero.headline, it.name, [it.time, it.venue].filter(Boolean).join(" · "),
+          { route: "/day-before", sel: ".ed-sched", index: i },
+          [it.place, it.when, "rehearsal friday march 19 schedule time where address church"].join(" "));
+      });
+    }
+    var dy = DATA.dayOf;
+    if (dy) {
+      var D = dy.hero.headline;
+      if (dy.attire) add(D, dy.attire.title, "The bridesmaid dress guidelines",
+        { route: "/day-of", sel: ".ed-attire" }, "wear dress attire outfit black floor length avoid " + dy.attire.body);
+      if (dy.dresses) {
+        var picks = (dy.dresses.options || []).filter(function (o) { return o.chosenBy; })
+          .map(function (o) { return o.chosenBy + "'s " + o.name; });
+        add(D, dy.dresses.title, picks.length ? "Includes " + picks.join(" and ") : "Dress ideas to shop",
+          { route: "/day-of", sel: picks.length ? ".ed-dress--chosen" : ".ed-dresses" },
+          "dress dresses ideas shop azazie revelry selection picked chosen " +
+          (dy.dresses.options || []).map(function (o) { return o.name + " " + (o.chosenBy || ""); }).join(" "));
+      }
+      if (dy.colors) add(D, dy.colors.title, dy.colors.statement,
+        { route: "/day-of", sel: ".ed-colors" }, "colors colours palette black white greenery antique gold");
+      (dy.schedule || []).forEach(function (it, i) {
+        add(D, it.name, [it.time, it.venue || it.when].filter(Boolean).join(" · "),
+          { route: "/day-of", sel: ".ed-sched", index: i },
+          [it.place, it.when, "wedding saturday march 20 schedule time where address"].join(" "));
+      });
+    }
+    var c = DATA.contacts;
+    if (c && c.people) {
+      c.people.forEach(function (p) {
+        add("Phone Numbers", p.name, [p.role, p.display].filter(Boolean).join(" · "),
+          { tel: p.tel }, "phone number call text contact " + p.tel);
+      });
+    }
+    return items;
+  }
+
+  function initFinder() {
+    var items = finderItems();
+    var sheet = document.createElement("div");
+    sheet.className = "finder";
+    sheet.id = "finder";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-label", "Find anything");
+    sheet.hidden = true;
+    sheet.innerHTML =
+      '<div class="finder__bar">' +
+        '<label class="finder__field">' +
+          '<span class="finder__icon" aria-hidden="true">' + searchSVG() + "</span>" +
+          '<input class="finder__input" type="search" placeholder="Find anything: house, flights, dresses..." ' +
+            'autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Find anything">' +
+        "</label>" +
+        '<button class="finder__close" type="button">Close</button>' +
+      "</div>" +
+      '<div class="finder__list" role="list"></div>';
+    document.body.appendChild(sheet);
+
+    var input = sheet.querySelector(".finder__input");
+    var list = sheet.querySelector(".finder__list");
+    var opener = null;
+
+    function draw(q) {
+      var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      var hits = items.filter(function (it) {
+        return words.every(function (w) { return it.text.indexOf(w) !== -1; });
+      });
+      if (!hits.length) {
+        list.innerHTML = '<p class="finder__empty">Nothing matches that yet. Try a simpler word, like house, flights or dress.</p>';
+        return;
+      }
+      var html = "", last = null;
+      hits.forEach(function (it) {
+        if (it.group !== last) { html += '<div class="finder__group">' + esc(it.group) + "</div>"; last = it.group; }
+        var i = items.indexOf(it);
+        var tag = it.go.tel ? "a" : "button";
+        var attr = it.go.tel ? ' href="tel:' + esc(it.go.tel) + '"' : ' type="button"';
+        html += "<" + tag + ' class="finder__item" role="listitem" data-i="' + i + '"' + attr + ">" +
+          '<span class="finder__title">' + esc(it.title) + "</span>" +
+          (it.sub ? '<span class="finder__sub">' + esc(it.sub) + "</span>" : "") +
+          '<span class="finder__go" aria-hidden="true">' + (it.go.tel ? "Call" : "&#8594;") + "</span>" +
+        "</" + tag + ">";
+      });
+      list.innerHTML = html;
+    }
+
+    function open(from) {
+      opener = from || document.activeElement;
+      document.body.classList.remove("drawer-open");
+      input.value = "";
+      draw("");
+      sheet.hidden = false;
+      document.body.classList.add("finder-open");
+      list.scrollTop = 0;
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close(keepFocus) {
+      if (sheet.hidden) return;
+      sheet.hidden = true;
+      document.body.classList.remove("finder-open");
+      if (!keepFocus && opener && opener.focus) opener.focus();
+    }
+
+    function goTo(go) {
+      close(true);
+      function land() {
+        var view = el(ROUTES[go.route]);
+        var nodes = view ? view.querySelectorAll(go.sel) : [];
+        var target = nodes[go.index || 0];
+        if (!target) return;
+        var day = target.classList.contains("day--acc") ? target : target.closest(".day--acc");
+        if (day && !day.classList.contains("is-open")) toggleDay(day, true);
+        target.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("is-in"); });
+        if (target.classList.contains("reveal")) target.classList.add("is-in");
+        var bar = document.querySelector(".topbar");
+        var jump = document.querySelector(".jumpnav");
+        var offset = (bar ? bar.getBoundingClientRect().bottom : 60) +
+          (go.route === "/bachelorette" && jump ? jump.offsetHeight : 0) + 12;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        target.classList.remove("finder-spot");
+        void target.offsetWidth;
+        target.classList.add("finder-spot");
+        setTimeout(function () { target.classList.remove("finder-spot"); }, 2600);
+      }
+      if (currentRoute() !== go.route) {
+        window.addEventListener("hashchange", function once() {
+          window.removeEventListener("hashchange", once);
+          setTimeout(land, 80);
+        });
+        location.hash = "#" + go.route;
+      } else {
+        land();
+      }
+    }
+
+    input.addEventListener("input", function () { draw(input.value); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var first = list.querySelector(".finder__item");
+        if (first) first.click();
+      }
+    });
+    list.addEventListener("click", function (e) {
+      var row = e.target.closest(".finder__item");
+      if (!row) return;
+      var it = items[+row.getAttribute("data-i")];
+      if (it.go.tel) { close(true); return; }
+      goTo(it.go);
+    });
+    sheet.querySelector(".finder__close").addEventListener("click", function () { close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sheet.hidden) close();
+    });
+    document.querySelectorAll("[data-finder]").forEach(function (b) {
+      b.addEventListener("click", function () { open(b); });
+    });
+  }
+
+  function searchSVG() {
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>';
+  }
+
   /* -------------------------------------------------- ROUTER */
   var ROUTES = {
     "/home": "view-home",
@@ -1249,6 +1449,7 @@
 
     initDrawer();
     initLightbox();
+    initFinder();
 
     window.addEventListener("hashchange", route);
     route();
