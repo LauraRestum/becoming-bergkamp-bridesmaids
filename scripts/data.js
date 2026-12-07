@@ -879,7 +879,9 @@ var DATA = {
     /* Dress ideas Laura likes. They are ideas, not the only choices. To add one,
        copy an entry and change the name, the details, the photo and the link.
        Photos load straight from the shop. A dress from another shop gets its
-       own shopLabel; the rest use the section's. */
+       own shopLabel; the rest use the section's. A dress someone has picked
+       gets chosenBy with her name, which makes it glow and reads
+       "<name>'s Selection". */
     dresses: {
       eyebrow: "Some Ideas",
       title: "Dresses I Love",
@@ -890,6 +892,7 @@ var DATA = {
         {
           name: "Velli",
           brand: "Azazie",
+          chosenBy: "Paige",
           details: "Sheath · High neck · Metallic satin",
           image: "https://cdn-1.azazie.com/upimg/s600/7c/42/8bad3d48312ba8aa17e5951709477c42.jpg",
           alt: "The Azazie Velli in black: a floor length metallic satin sheath with a high neck",
