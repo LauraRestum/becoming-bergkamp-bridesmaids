@@ -2750,6 +2750,30 @@ body.theme-editorial .ed-sched h3 {
   padding-bottom: 3px;
   margin-top: 10px;
 }
+/* a dress someone has picked: a glowing gold arch and her name on a tag */
+.ed-dress--chosen { position: relative; }
+.ed-dress--chosen .ed-dress__frame {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ed-gold),
+              0 0 22px 8px rgba(201, 162, 75, .55);
+  animation: ed-chosen-glow 2.6s ease-in-out infinite;
+}
+@keyframes ed-chosen-glow {
+  0%, 100% { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ed-gold), 0 0 18px 6px rgba(201, 162, 75, .45); }
+  50%      { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ed-gold), 0 0 34px 14px rgba(201, 162, 75, .75); }
+}
+@media (prefers-reduced-motion: reduce) { .ed-dress--chosen .ed-dress__frame { animation: none; } }
+.ed-dress__chosen {
+  position: absolute; z-index: 2; left: 50%; bottom: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .14em; text-transform: uppercase;
+  color: #f1ead8; background: #15120e;
+  border: 1px solid var(--ed-gold);
+  padding: 7px 10px;
+  box-shadow: 0 6px 16px rgba(21, 18, 14, .35);
+}
+.ed-dress--chosen .ed-dress__name { color: var(--ed-gold-ink); }
 .ed-dress-note {
   font-family: var(--ed-serif); font-style: italic;
   font-size: 17px; line-height: 1.6;

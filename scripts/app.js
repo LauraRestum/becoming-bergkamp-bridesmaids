@@ -964,8 +964,10 @@
     if (!dr || !dr.options || !dr.options.length) return "";
     var numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"];
     var cards = dr.options.map(function (o, i) {
-      return '<a class="ed-dress reveal" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
+      var chosen = o.chosenBy ? esc(o.chosenBy) + "&#8217;s Selection" : "";
+      return '<a class="ed-dress reveal' + (chosen ? " ed-dress--chosen" : "") + '" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
         '<span class="ed-dress__frame">' +
+          (chosen ? '<span class="ed-dress__chosen">' + chosen + "</span>" : "") +
           '<img src="' + esc(o.image) + '" alt="' + esc(o.alt || o.name) + '" loading="lazy" ' +
             'decoding="async" referrerpolicy="no-referrer" ' +
             'onerror="this.parentNode.parentNode.classList.add(\'ed-dress--noimg\')">' +
