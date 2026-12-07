@@ -899,6 +899,15 @@ var DATA = {
           link: "https://www.azazie.com/products/azazie-velli-black-sheath-high-neck-metallic-satin-floor-length-bridesmaid-dress/81991173"
         },
         {
+          name: "Evadne",
+          brand: "Azazie",
+          chosenBy: "Erica",
+          details: "Sheath · High neck · Pleated stretch satin",
+          image: "assets/img/dresses/azazie-evadne.jpg",
+          alt: "The Azazie Evadne in black: a floor length stretch satin sheath with a high neck and pleating at the waist",
+          link: "https://www.azazie.com/products/azazie-evadne-black-sheath-pleated-stretch-satin-floor-length-bridesmaid-dress/57737622"
+        },
+        {
           name: "Akilah",
           brand: "Azazie",
           details: "Mermaid · One shoulder · Stretch satin",
