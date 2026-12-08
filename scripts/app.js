@@ -218,6 +218,67 @@
   }
 
   /* -------------------------------------------------- HOME */
+  /* A tap target that jumps to a spot in the app (see jumpTo). */
+  function goAttrs(route, sel, index) {
+    return ' data-go-route="' + esc(route) + '" data-go-sel="' + esc(sel) + '"' +
+      (index != null ? ' data-go-index="' + index + '"' : "");
+  }
+
+  /* The big search bar on home. It opens the Find Anything sheet. */
+  function homeFindHTML() {
+    return '<section class="home-find reveal">' +
+      '<button class="home-find__bar" type="button" data-finder aria-controls="finder">' +
+        '<span class="home-find__icon" aria-hidden="true">' + searchSVG() + "</span>" +
+        '<span class="home-find__text">Search times, dresses, makeup</span>' +
+      "</button>" +
+    "</section>";
+  }
+
+  /* Every time and place for the weekend, pulled straight from the Rehearsal
+     Dinner and Day Of schedules. Each line jumps to its spot on its page. */
+  function homeGlanceHTML(g) {
+    if (!g) return "";
+    var days = g.days.map(function (day) {
+      var list = (DATA[day.from] && DATA[day.from].schedule) || [];
+      var rows = list.map(function (it, i) {
+        return '<button class="glance__row" type="button"' + goAttrs(day.route, ".ed-sched", i) + ">" +
+          '<span class="glance__time">' + esc(it.time) + "</span>" +
+          '<span class="glance__what"><span class="glance__name">' + esc(it.name) + "</span>" +
+            '<span class="glance__where">' + esc(it.venue || it.when || "") + "</span></span>" +
+          '<span class="glance__go" aria-hidden="true">&#8594;</span>' +
+        "</button>";
+      }).join("");
+      return '<div class="glance__day">' +
+        '<div class="glance__label">' + esc(day.label) + "</div>" +
+        '<h3 class="glance__dayname">' + esc(day.name) + "</h3>" +
+        rows +
+      "</div>";
+    }).join("");
+    return '<section class="home-glance reveal">' +
+      '<div class="ed-kicker">' + esc(g.eyebrow) + "</div>" +
+      '<h2 class="ed-h">' + esc(g.title) + "</h2>" +
+      '<div class="glance">' + days + "</div>" +
+    "</section>";
+  }
+
+  /* Quick links to the things people look for most. */
+  function homeQuickHTML(q) {
+    if (!q) return "";
+    var links = q.links.map(function (l) {
+      var inner = '<span class="quick__label">' + esc(l.label) + "</span>" +
+        '<span class="quick__note">' + esc(l.note || "") + "</span>" +
+        '<span class="quick__go" aria-hidden="true">' + (l.href ? "&#8599;" : "&#8594;") + "</span>";
+      return l.href
+        ? '<a class="quick__link" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + inner + "</a>"
+        : '<button class="quick__link" type="button"' + goAttrs(l.route, l.sel) + ">" + inner + "</button>";
+    }).join("");
+    return '<section class="home-quick reveal">' +
+      '<div class="ed-kicker">' + esc(q.eyebrow) + "</div>" +
+      '<h2 class="ed-h">' + esc(q.title) + "</h2>" +
+      '<div class="quick">' + links + "</div>" +
+    "</section>";
+  }
+
   function renderHome() {
     var d = DATA.home;
     var site = DATA.mainSite;
@@ -262,6 +323,9 @@
         (d.date ? '<div class="home-hero__date">' + esc(d.date) + "</div>" : "") +
         (d.place ? '<div class="home-hero__place">' + esc(d.place) + "</div>" : "") +
       "</section>" +
+      homeFindHTML() +
+      homeQuickHTML(d.quick) +
+      homeGlanceHTML(d.glance) +
       edFoot(d.footerScript, d.footerLine);
   }
 
@@ -1222,9 +1286,9 @@
 
   /* -------------------------------------------------- FIND ANYTHING */
   /* The search button in the top bar (and the first line of the menu) opens a
-     sheet that lists every detail people go looking for: the house, flights,
-     each night with what to wear, the rehearsal and day of schedules, the
-     dresses, the colors and everyone's numbers. Typing narrows the list.
+     sheet that lists every detail people go looking for: the rehearsal and day
+     of schedules, what to wear, the dresses, makeup, the colors, everyone's
+     numbers, then the bachelorette trip (house, flights, each night). Typing narrows the list.
      Tapping a line goes to its page, opens a folded day if it sits inside one,
      and glows on the spot. Everything is built from data.js, so it stays in
      step with the pages on its own. */
@@ -1292,6 +1356,62 @@
       });
     }
     return items;
+  }
+
+  /* Go to a spot in the app: switch page if needed, open a folded day that
+     holds it, scroll it under the top bar and give it a short gold glow. */
+  function jumpTo(go) {
+    function land() {
+      var view = el(ROUTES[go.route]);
+      var nodes = view ? view.querySelectorAll(go.sel) : [];
+      var target = nodes[go.index || 0];
+      if (!target) return;
+      var day = target.classList.contains("day--acc") ? target : target.closest(".day--acc");
+      if (day && !day.classList.contains("is-open")) toggleDay(day, true);
+      target.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("is-in"); });
+      if (target.classList.contains("reveal")) target.classList.add("is-in");
+      var bar = document.querySelector(".topbar");
+      var jump = document.querySelector(".jumpnav");
+      var offset = (bar ? bar.getBoundingClientRect().bottom : 60) +
+        (go.route === "/bachelorette" && jump ? jump.offsetHeight : 0) + 12;
+      function settle(smooth) {
+        var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+      }
+      settle(true);
+      // photos and opening days can shift the page while it scrolls, so
+      // check again as it settles (and once more after a row finishes
+      // sliding in) and nudge it into place
+      [900, 1700].forEach(function (ms) {
+        setTimeout(function () {
+          var off = target.getBoundingClientRect().top - offset;
+          if (Math.abs(off) > 6) settle(true);
+        }, ms);
+      });
+      target.classList.remove("finder-spot");
+      void target.offsetWidth;
+      target.classList.add("finder-spot");
+      setTimeout(function () { target.classList.remove("finder-spot"); }, 2600);
+    }
+    if (currentRoute() !== go.route) {
+      window.addEventListener("hashchange", function once() {
+        window.removeEventListener("hashchange", once);
+        setTimeout(land, 80);
+      });
+      location.hash = "#" + go.route;
+    } else {
+      land();
+    }
+  }
+
+  function initJumpLinks() {
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-go-route]");
+      if (!t) return;
+      var idx = t.getAttribute("data-go-index");
+      jumpTo({ route: t.getAttribute("data-go-route"), sel: t.getAttribute("data-go-sel"),
+        index: idx == null ? 0 : +idx });
+    });
   }
 
   function initFinder() {
@@ -1362,47 +1482,11 @@
 
     function goTo(go) {
       close(true);
-      function land() {
-        var view = el(ROUTES[go.route]);
-        var nodes = view ? view.querySelectorAll(go.sel) : [];
-        var target = nodes[go.index || 0];
-        if (!target) return;
-        var day = target.classList.contains("day--acc") ? target : target.closest(".day--acc");
-        if (day && !day.classList.contains("is-open")) toggleDay(day, true);
-        target.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("is-in"); });
-        if (target.classList.contains("reveal")) target.classList.add("is-in");
-        var bar = document.querySelector(".topbar");
-        var jump = document.querySelector(".jumpnav");
-        var offset = (bar ? bar.getBoundingClientRect().bottom : 60) +
-          (go.route === "/bachelorette" && jump ? jump.offsetHeight : 0) + 12;
-        function settle(smooth) {
-          var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
-        }
-        settle(true);
-        // photos and opening days can shift the page while it scrolls, so
-        // check once more when it settles and nudge it into place
-        setTimeout(function () {
-          var off = target.getBoundingClientRect().top - offset;
-          if (Math.abs(off) > 6) settle(true);
-        }, 900);
-        target.classList.remove("finder-spot");
-        void target.offsetWidth;
-        target.classList.add("finder-spot");
-        setTimeout(function () { target.classList.remove("finder-spot"); }, 2600);
-      }
-      if (currentRoute() !== go.route) {
-        window.addEventListener("hashchange", function once() {
-          window.removeEventListener("hashchange", once);
-          setTimeout(land, 80);
-        });
-        location.hash = "#" + go.route;
-      } else {
-        land();
-      }
+      jumpTo(go);
     }
 
     input.addEventListener("input", function () { draw(input.value); });
+
     input.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         var first = list.querySelector(".finder__item");
@@ -1483,6 +1567,7 @@
     initDrawer();
     initLightbox();
     initFinder();
+    initJumpLinks();
 
     window.addEventListener("hashchange", route);
     route();

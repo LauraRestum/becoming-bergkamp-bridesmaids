@@ -99,6 +99,30 @@ var DATA = {
         past: true
       }
     ],
+    // Under the hero the home page answers the usual questions in one place:
+    // a search bar, quick links, then the weekend at a glance (built from the
+    // Rehearsal Dinner and Day Of schedules, so it never drifts). Each quick
+    // link names a page (route) and the spot on it (sel) to jump to.
+    glance: {
+      eyebrow: "When & Where",
+      title: "The Weekend at a Glance",
+      days: [
+        { label: "Friday, March 19th", name: "Rehearsal Dinner", from: "dayBefore", route: "/day-before" },
+        { label: "Saturday, March 20th", name: "The Wedding", from: "dayOf", route: "/day-of" }
+      ]
+    },
+    quick: {
+      eyebrow: "Find It Fast",
+      title: "Everything You Need",
+      links: [
+        { label: "What to Wear", note: "Black, floor length, the guidelines", route: "/day-of", sel: ".ed-attire" },
+        { label: "Dresses", note: "Ideas, plus Paige's and Erica's picks", route: "/day-of", sel: ".ed-dresses" },
+        { label: "Makeup", note: "Tell Laura yes or no by text", route: "/day-of", sel: "#makeup" },
+        { label: "Our Colors", note: "The wedding palette", route: "/day-of", sel: ".ed-colors" },
+        { label: "Phone Numbers", note: "Everyone in the wedding party", route: "/home", sel: ".contacts" },
+        { label: "Main Wedding Site", note: "Travel, hotels and RSVP", href: "https://becomingbergkamp.com/" }
+      ]
+    },
     footerScript: "see you soon",
     footerLine: "Built for our people, with love"
   },
@@ -1039,7 +1063,7 @@ var DATA = {
       body: "Boston Craig is doing makeup at Crestview the morning of the wedding. Take a look at her work, then let Laura know if you would like yours done.",
       link: "https://www.tiktok.com/@boston.craig",
       linkLabel: "See her work on TikTok",
-      textTo: "",
+      textTo: "+19706852573",
       yes: { label: "Yes, I want my makeup done", text: "Hi Laura! Yes, I would love to have my makeup done by Boston on the wedding morning." },
       no: { label: "No thanks, I'll do my own", text: "Hi Laura! No thanks on makeup, I will do my own for the wedding." }
     },
