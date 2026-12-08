@@ -1027,7 +1027,33 @@
   function dressOptionsHTML(dr) {
     if (!dr || !dr.options || !dr.options.length) return "";
     var numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"];
-    var cards = dr.options.map(function (o, i) {
+    // Dresses someone has picked lead in their own black band, large, under
+    // her name. The rest of the ideas follow in the grid.
+    var picked = dr.options.filter(function (o) { return o.chosenBy; });
+    var ideas = dr.options.filter(function (o) { return !o.chosenBy; });
+    var picks = picked.map(function (o) {
+      return '<a class="ed-pick reveal" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
+        '<span class="ed-pick__who">' + esc(o.chosenBy) + "&#8217;s</span>" +
+        '<span class="ed-pick__tag">Selection</span>' +
+        '<span class="ed-pick__frame">' +
+          '<img src="' + esc(o.image) + '" alt="' + esc(o.alt || o.name) + '" loading="lazy" ' +
+            'decoding="async" referrerpolicy="no-referrer" ' +
+            'onerror="this.parentNode.classList.add(\'ed-pick__frame--noimg\')">' +
+          '<span class="ed-pick__fallback" aria-hidden="true">' + esc(o.name) + "</span>" +
+        "</span>" +
+        '<span class="ed-pick__name">' + esc((o.brand ? o.brand + " " : "") + o.name) + "</span>" +
+        '<span class="ed-pick__details">' + esc(o.details || "") + "</span>" +
+        '<span class="ed-pick__shop">' + esc(o.shopLabel || dr.shopLabel || "Shop") + " &#8599;</span>" +
+      "</a>";
+    }).join("");
+    var picksBand = picked.length
+      ? '<div class="ed-picks">' +
+          '<div class="ed-kicker reveal">Already Picked</div>' +
+          '<h2 class="ed-h reveal">Our Selections</h2>' +
+          '<div class="ed-picks__row">' + picks + "</div>" +
+        "</div>"
+      : "";
+    var cards = ideas.map(function (o, i) {
       var chosen = o.chosenBy ? esc(o.chosenBy) + "&#8217;s Selection" : "";
       return '<a class="ed-dress reveal' + (chosen ? " ed-dress--chosen" : "") + '" href="' + esc(o.link) + '" target="_blank" rel="noopener">' +
         '<span class="ed-dress__frame">' +
@@ -1044,6 +1070,7 @@
       "</a>";
     }).join("");
     return '<section class="ed-dresses">' +
+      picksBand +
       '<div class="ed-kicker reveal">' + esc(dr.eyebrow) + "</div>" +
       '<h2 class="ed-h reveal">' + esc(dr.title) + "</h2>" +
       (dr.intro ? '<p class="ed-dress-intro reveal">' + esc(dr.intro) + "</p>" : "") +

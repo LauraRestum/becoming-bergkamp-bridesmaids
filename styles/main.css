@@ -3098,3 +3098,96 @@ body.theme-editorial .finder__sub { font-size: 16px; }
 }
 .quick__go { position: absolute; right: 0; top: 16px; }
 @media (min-width: 760px) { .quick { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* --------------------------------------- DRESSES: the picks lead, in black */
+/* Dresses someone has chosen sit in a full-bleed black band at the top of the
+   dress section, large, under her name in script, so nobody can miss them. */
+.ed-picks {
+  margin: calc(-1 * clamp(40px, 9vw, 64px)) calc(50% - 50vw) clamp(48px, 10vw, 72px);
+  padding: clamp(48px, 10vw, 72px) 18px clamp(52px, 10vw, 76px);
+  background: #15120e; color: #f1ead8; text-align: center;
+}
+.ed-picks .ed-kicker { color: var(--ed-gold-lt); }
+body.theme-editorial .ed-picks .ed-h { color: #f1ead8; }
+.ed-picks__row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 16px;
+  max-width: 900px; margin: clamp(26px, 6vw, 40px) auto 0;
+}
+.ed-pick {
+  width: calc((100% - 16px) / 2); max-width: 360px;
+  display: flex; flex-direction: column; align-items: center;
+  text-decoration: none; color: #f1ead8;
+}
+.ed-pick__who {
+  font-family: var(--ed-script); font-size: clamp(40px, 11vw, 58px); line-height: 1;
+  color: var(--ed-gold-lt);
+}
+.ed-pick__tag {
+  margin: 4px 0 14px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: #f1ead8;
+}
+.ed-pick__frame {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(170deg, #2a251d, #1c1813);
+  box-shadow: 0 0 0 4px #15120e, 0 0 0 7px var(--ed-gold-lt),
+              0 0 34px 10px rgba(200, 169, 106, .45);
+}
+.ed-pick__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.ed-pick__fallback {
+  display: none; position: absolute; inset: 0; place-items: center;
+  font-family: var(--ed-script); font-size: 46px; color: var(--ed-gold-lt);
+}
+.ed-pick__frame--noimg img { display: none; }
+.ed-pick__frame--noimg .ed-pick__fallback { display: grid; }
+.ed-pick__name {
+  margin-top: 18px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 17px; letter-spacing: .14em; text-transform: uppercase;
+}
+.ed-pick__details {
+  margin-top: 4px;
+  font-family: var(--ed-serif); font-style: italic; font-size: 18px; line-height: 1.4;
+  color: #f1ead8;
+}
+.ed-pick__shop {
+  margin-top: 12px; padding-bottom: 3px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ed-gold-lt); border-bottom: 1px solid var(--ed-gold-lt);
+}
+
+/* --------------------------------------------- READABLE: no small or faint */
+/* At Laura's request, nothing on the wedding pages is small or light: labels
+   are at least 13 to 14px and gray text is darkened to near ink. */
+body.theme-editorial {
+  --ed-soft:  rgba(21,18,14,.9);
+  --ed-faint: rgba(21,18,14,.84);
+}
+body.theme-editorial .wordmark { font-size: 13px; }
+.ed-dateline { font-size: 14px; letter-spacing: .26em; color: rgba(241,234,216,.92); }
+.ed-kicker { font-size: 14px; letter-spacing: .3em; }
+.home-hero__eyebrow { font-size: 14px; letter-spacing: .3em; color: var(--ed-ink); }
+.home-hero__date { font-size: 15px; letter-spacing: .24em; }
+.ed-sched-note { font-size: 15px; letter-spacing: .18em; color: var(--ed-ink); }
+.ed-dress__num { font-size: 13px; letter-spacing: .22em; }
+.ed-dress__shop { font-size: 13px; letter-spacing: .2em; }
+.ed-dress__details { color: var(--ed-ink); }
+.ed-foot .mono { font-size: 16px; }
+.ed-sitelink { font-size: 13px; letter-spacing: .24em; }
+.ed-foot .credit { font-size: 13px; letter-spacing: .22em; color: rgba(241,234,216,.88); }
+body.theme-editorial .contact__role { font-size: 13px; letter-spacing: .18em; }
+body.theme-editorial .drawer__soon .items { color: rgba(241,234,216,.85); }
+.finder__go { font-size: 14px; }
+.finder__sub { font-size: 16px; color: rgba(241,234,216,.88); }
+.finder__input::placeholder { color: rgba(241,234,216,.75); }
+.ed-makeup__artist { font-size: 14px; letter-spacing: .22em; }
+.ed-makeup__note { color: var(--ed-ink); font-size: 16px; }
+.glance__label { font-size: 14px; letter-spacing: .24em; }
+.finder__group { font-size: 13px; letter-spacing: .22em; }
+body.theme-editorial .contacts__eyebrow { font-size: 13px; letter-spacing: .26em; }
+.home-btn__label { font-size: clamp(12px, 7.4cqi, 16px); letter-spacing: .12em; }
+.home-btn--past { background: rgba(255,255,255,.86); }
+.home-btn--past .home-btn__label { color: var(--ed-ink); }
