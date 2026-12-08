@@ -2990,3 +2990,111 @@ body.theme-editorial .finder__sub { font-size: 16px; }
   100%    { box-shadow: 0 0 0 3px rgba(201,162,75,0), 0 0 28px 6px rgba(201,162,75,0); }
 }
 @media (prefers-reduced-motion: reduce) { .finder-spot { animation: none; } }
+
+/* -------------------------------------------- MAKEUP (the morning of) */
+.ed-makeup {
+  max-width: 680px; margin: 0 auto; text-align: center;
+  padding: clamp(48px, 10vw, 72px) 22px 0;
+}
+.ed-makeup .body {
+  font-family: var(--ed-serif); font-size: 19px; line-height: 1.6;
+  color: var(--ed-soft); margin-top: 16px;
+}
+.ed-makeup__artist {
+  display: inline-block; margin-top: 18px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--ed-ink); text-decoration: none;
+  border-bottom: .5px solid var(--ed-gold); padding-bottom: 4px;
+}
+.ed-makeup__ask {
+  display: flex; flex-direction: column; gap: 12px;
+  max-width: 360px; margin: 28px auto 0;
+}
+.ed-makeup__btn {
+  display: block; padding: 16px 18px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+  text-decoration: none; color: var(--ed-ink);
+  border: 1px solid var(--ed-gold);
+}
+.ed-makeup__btn--yes { background: #15120e; color: #f1ead8; }
+.ed-makeup__note {
+  font-family: var(--ed-serif); font-style: italic;
+  font-size: 15px; color: var(--ed-faint); margin-top: 14px;
+}
+
+/* --------------------------------------------- HOME: the easy-to-find face */
+/* Under the curtain hero: a black search bar, the weekend at a glance (every
+   time and place, each line tappable) and quick links. Hairlines, not boxes. */
+.home-find { max-width: 620px; margin: 0 auto; padding: 8px 18px 0; }
+.home-find__bar {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 58px; padding: 0 22px;
+  background: #15120e; color: #f1ead8;
+  border: 1px solid var(--ed-gold); border-radius: 999px;
+  font-family: var(--ed-serif); font-size: 19px; text-align: left;
+  cursor: pointer; box-shadow: 0 10px 24px rgba(21, 18, 14, .18);
+}
+.home-find__icon { color: var(--ed-gold-lt); display: grid; flex: none; }
+.home-find__icon svg { width: 22px; height: 22px; }
+.home-find__text { color: rgba(241, 234, 216, .82); }
+
+.home-glance, .home-quick {
+  max-width: 680px; margin: 0 auto; text-align: center;
+  padding: clamp(44px, 9vw, 64px) 18px 0;
+}
+.glance { text-align: left; margin-top: 18px; }
+.glance__day + .glance__day { margin-top: 30px; }
+.glance__label {
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ed-gold-ink);
+}
+.glance__dayname {
+  font-family: var(--ed-script); font-weight: 400;
+  font-size: 38px; line-height: 1.1; color: var(--ed-ink);
+  margin: 2px 0 6px;
+  border-bottom: .5px solid var(--ed-gold); padding-bottom: 8px;
+}
+.glance__row {
+  display: grid; grid-template-columns: 76px 1fr auto; align-items: center; column-gap: 12px;
+  width: 100%; padding: 14px 0;
+  background: none; border: 0; border-bottom: .5px solid var(--ed-rule);
+  text-align: left; color: var(--ed-ink); cursor: pointer; font: inherit;
+}
+.glance__time {
+  font-family: var(--ed-serif); font-weight: 600; font-size: 22px; line-height: 1.1;
+  color: var(--ed-gold);
+}
+.glance__name {
+  display: block; font-family: var(--ed-label); font-weight: 600;
+  font-size: 15px; letter-spacing: .14em; text-transform: uppercase;
+}
+.glance__where {
+  display: block; margin-top: 2px;
+  font-family: var(--ed-serif); font-style: italic; font-size: 17px; color: var(--ed-soft);
+}
+.glance__go, .quick__go { color: var(--ed-gold); font-size: 18px; }
+
+.quick {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px;
+  margin-top: 18px; text-align: left;
+}
+.quick__link {
+  position: relative; display: block; align-self: start;
+  padding: 16px 22px 16px 0;
+  background: none; border: 0; border-top: .5px solid var(--ed-gold);
+  color: var(--ed-ink); text-decoration: none; text-align: left; cursor: pointer; font: inherit;
+}
+.quick__label {
+  display: block; font-family: var(--ed-label); font-weight: 600;
+  font-size: 15px; letter-spacing: .14em; text-transform: uppercase;
+}
+.quick__note {
+  display: block; margin-top: 4px;
+  font-family: var(--ed-serif); font-style: italic; font-size: 16px; line-height: 1.35;
+  color: var(--ed-soft);
+}
+.quick__go { position: absolute; right: 0; top: 16px; }
+@media (min-width: 760px) { .quick { grid-template-columns: 1fr 1fr 1fr; } }

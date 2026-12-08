@@ -36,7 +36,10 @@ before making structural changes.
      gold hairlines, touches of greenery, and arched photo frames on the dresses
      and the church. Do not drop the black. On Home the page buttons sit over the
      right side of the curtain photo, because "The Bergkamps" projection is on
-     its left. The dresses are ideas Laura likes, not required picks, and the
+     its left. Under the hero, Home is the "find it" face of the app: a black
+     search bar (opens Find Anything), quick links (`DATA.home.quick`) and the
+     weekend at a glance (`DATA.home.glance`, built from the Rehearsal Dinner and
+     Day Of schedules). Keep it that way so details stay one tap from Home. The dresses are ideas Laura likes, not required picks, and the
      page says so.
      Laura approved the script face for these routes.
      This is scoped to `body.theme-editorial` (set by the router) and the self
