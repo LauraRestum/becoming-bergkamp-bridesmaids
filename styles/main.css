@@ -3191,3 +3191,9 @@ body.theme-editorial .contacts__eyebrow { font-size: 13px; letter-spacing: .26em
 .home-btn__label { font-size: clamp(12px, 7.4cqi, 16px); letter-spacing: .12em; }
 .home-btn--past { background: rgba(255,255,255,.86); }
 .home-btn--past .home-btn__label { color: var(--ed-ink); }
+
+/* Pinyon Script ships in one weight (400). Keep it there so the browser never fakes a bold. */
+body.theme-editorial .ed-foot .sub,
+.ed-pick__who, .ed-pick__fallback, .ed-dress__fallback,
+.ed-masthead__script, body.theme-editorial .wordmark .gold,
+body.theme-editorial .home-hero__title { font-weight: 400; }
