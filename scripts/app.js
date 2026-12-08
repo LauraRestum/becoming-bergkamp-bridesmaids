@@ -988,6 +988,27 @@
     "</section>";
   }
 
+  /* The makeup artist and two buttons that open a text to Laura with the
+     answer already written. No forms, the reply is just a text message. */
+  function makeupHTML(m) {
+    if (!m) return "";
+    function sms(text) {
+      return "sms:" + (m.textTo || "") + "?&body=" + encodeURIComponent(text);
+    }
+    return '<section class="ed-makeup reveal" id="makeup">' +
+      '<div class="ed-kicker">' + esc(m.eyebrow) + "</div>" +
+      '<h2 class="ed-h">' + esc(m.title) + "</h2>" +
+      '<p class="body">' + esc(m.body) + "</p>" +
+      (m.link ? '<a class="ed-makeup__artist" href="' + esc(m.link) + '" target="_blank" rel="noopener">' +
+        esc(m.linkLabel || m.artist) + " &#8599;</a>" : "") +
+      '<div class="ed-makeup__ask">' +
+        '<a class="ed-makeup__btn ed-makeup__btn--yes" href="' + esc(sms(m.yes.text)) + '">' + esc(m.yes.label) + "</a>" +
+        '<a class="ed-makeup__btn" href="' + esc(sms(m.no.text)) + '">' + esc(m.no.label) + "</a>" +
+      "</div>" +
+      '<p class="ed-makeup__note">Each button opens a text to Laura with your answer already written.</p>' +
+    "</section>";
+  }
+
   function renderDayOf() {
     var d = DATA.dayOf;
     var colors = d.colors;
@@ -1012,6 +1033,7 @@
         "</p>" +
       "</section>" +
       dressOptionsHTML(d.dresses) +
+      makeupHTML(d.makeup) +
       '<section class="ed-colors reveal">' +
         '<div class="ed-kicker">' + esc(colors.eyebrow) + "</div>" +
         '<h2 class="ed-h">' + esc(colors.title) + "</h2>" +
@@ -1212,6 +1234,44 @@
       items.push({ group: group, title: title, sub: sub || "", go: go,
         text: [group, title, sub, words || ""].join(" ").toLowerCase() });
     }
+    var rd = DATA.dayBefore;
+    if (rd && rd.schedule) {
+      rd.schedule.forEach(function (it, i) {
+        add(rd.hero.headline, it.name, [it.time, it.venue].filter(Boolean).join(" · "),
+          { route: "/day-before", sel: ".ed-sched", index: i },
+          [it.place, it.when, "rehearsal friday march 19 schedule time where address church"].join(" "));
+      });
+    }
+    var dy = DATA.dayOf;
+    if (dy) {
+      var D = dy.hero.headline;
+      if (dy.attire) add(D, dy.attire.title, "The bridesmaid dress guidelines",
+        { route: "/day-of", sel: ".ed-attire" }, "wear dress attire outfit black floor length avoid " + dy.attire.body);
+      if (dy.dresses) {
+        var picks = (dy.dresses.options || []).filter(function (o) { return o.chosenBy; })
+          .map(function (o) { return o.chosenBy + "'s " + o.name; });
+        add(D, dy.dresses.title, picks.length ? "Includes " + picks.join(" and ") : "Dress ideas to shop",
+          { route: "/day-of", sel: ".ed-dresses" },
+          "dress dresses ideas shop azazie revelry selection picked chosen " +
+          (dy.dresses.options || []).map(function (o) { return o.name + " " + (o.chosenBy || ""); }).join(" "));
+      }
+      if (dy.makeup) add(D, dy.makeup.title + " by " + dy.makeup.artist, "Let Laura know if you want your makeup done",
+        { route: "/day-of", sel: "#makeup" }, "makeup make up hair beauty artist boston craig tiktok yes no");
+      if (dy.colors) add(D, dy.colors.title, dy.colors.statement,
+        { route: "/day-of", sel: ".ed-colors" }, "colors colours palette black white greenery antique gold");
+      (dy.schedule || []).forEach(function (it, i) {
+        add(D, it.name, [it.time, it.venue || it.when].filter(Boolean).join(" · "),
+          { route: "/day-of", sel: ".ed-sched", index: i },
+          [it.place, it.when, "wedding saturday march 20 schedule time where address"].join(" "));
+      });
+    }
+    var c = DATA.contacts;
+    if (c && c.people) {
+      c.people.forEach(function (p) {
+        add("Phone Numbers", p.name, [p.role, p.display].filter(Boolean).join(" · "),
+          { tel: p.tel }, "phone number call text contact " + p.tel);
+      });
+    }
     var b = DATA.bachelorette;
     if (b) {
       var G = "Bachelorette Trip";
@@ -1231,42 +1291,6 @@
           [d.title, d.label, d.hook, d.vibe, d.wear, "outfit wear dress code what to wear plan schedule night day"].join(" "));
       });
     }
-    var rd = DATA.dayBefore;
-    if (rd && rd.schedule) {
-      rd.schedule.forEach(function (it, i) {
-        add(rd.hero.headline, it.name, [it.time, it.venue].filter(Boolean).join(" · "),
-          { route: "/day-before", sel: ".ed-sched", index: i },
-          [it.place, it.when, "rehearsal friday march 19 schedule time where address church"].join(" "));
-      });
-    }
-    var dy = DATA.dayOf;
-    if (dy) {
-      var D = dy.hero.headline;
-      if (dy.attire) add(D, dy.attire.title, "The bridesmaid dress guidelines",
-        { route: "/day-of", sel: ".ed-attire" }, "wear dress attire outfit black floor length avoid " + dy.attire.body);
-      if (dy.dresses) {
-        var picks = (dy.dresses.options || []).filter(function (o) { return o.chosenBy; })
-          .map(function (o) { return o.chosenBy + "'s " + o.name; });
-        add(D, dy.dresses.title, picks.length ? "Includes " + picks.join(" and ") : "Dress ideas to shop",
-          { route: "/day-of", sel: picks.length ? ".ed-dress--chosen" : ".ed-dresses" },
-          "dress dresses ideas shop azazie revelry selection picked chosen " +
-          (dy.dresses.options || []).map(function (o) { return o.name + " " + (o.chosenBy || ""); }).join(" "));
-      }
-      if (dy.colors) add(D, dy.colors.title, dy.colors.statement,
-        { route: "/day-of", sel: ".ed-colors" }, "colors colours palette black white greenery antique gold");
-      (dy.schedule || []).forEach(function (it, i) {
-        add(D, it.name, [it.time, it.venue || it.when].filter(Boolean).join(" · "),
-          { route: "/day-of", sel: ".ed-sched", index: i },
-          [it.place, it.when, "wedding saturday march 20 schedule time where address"].join(" "));
-      });
-    }
-    var c = DATA.contacts;
-    if (c && c.people) {
-      c.people.forEach(function (p) {
-        add("Phone Numbers", p.name, [p.role, p.display].filter(Boolean).join(" · "),
-          { tel: p.tel }, "phone number call text contact " + p.tel);
-      });
-    }
     return items;
   }
 
@@ -1283,7 +1307,7 @@
       '<div class="finder__bar">' +
         '<label class="finder__field">' +
           '<span class="finder__icon" aria-hidden="true">' + searchSVG() + "</span>" +
-          '<input class="finder__input" type="search" placeholder="Find anything: house, flights, dresses..." ' +
+          '<input class="finder__input" type="search" placeholder="Search the whole app" ' +
             'autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Find anything">' +
         "</label>" +
         '<button class="finder__close" type="button">Close</button>' +
@@ -1351,8 +1375,17 @@
         var jump = document.querySelector(".jumpnav");
         var offset = (bar ? bar.getBoundingClientRect().bottom : 60) +
           (go.route === "/bachelorette" && jump ? jump.offsetHeight : 0) + 12;
-        var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        function settle(smooth) {
+          var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+        }
+        settle(true);
+        // photos and opening days can shift the page while it scrolls, so
+        // check once more when it settles and nudge it into place
+        setTimeout(function () {
+          var off = target.getBoundingClientRect().top - offset;
+          if (Math.abs(off) > 6) settle(true);
+        }, 900);
         target.classList.remove("finder-spot");
         void target.offsetWidth;
         target.classList.add("finder-spot");

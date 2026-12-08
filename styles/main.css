@@ -2990,3 +2990,36 @@ body.theme-editorial .finder__sub { font-size: 16px; }
   100%    { box-shadow: 0 0 0 3px rgba(201,162,75,0), 0 0 28px 6px rgba(201,162,75,0); }
 }
 @media (prefers-reduced-motion: reduce) { .finder-spot { animation: none; } }
+
+/* -------------------------------------------- MAKEUP (the morning of) */
+.ed-makeup {
+  max-width: 680px; margin: 0 auto; text-align: center;
+  padding: clamp(48px, 10vw, 72px) 22px 0;
+}
+.ed-makeup .body {
+  font-family: var(--ed-serif); font-size: 19px; line-height: 1.6;
+  color: var(--ed-soft); margin-top: 16px;
+}
+.ed-makeup__artist {
+  display: inline-block; margin-top: 18px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--ed-ink); text-decoration: none;
+  border-bottom: .5px solid var(--ed-gold); padding-bottom: 4px;
+}
+.ed-makeup__ask {
+  display: flex; flex-direction: column; gap: 12px;
+  max-width: 360px; margin: 28px auto 0;
+}
+.ed-makeup__btn {
+  display: block; padding: 16px 18px;
+  font-family: var(--ed-label); font-weight: 600;
+  font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+  text-decoration: none; color: var(--ed-ink);
+  border: 1px solid var(--ed-gold);
+}
+.ed-makeup__btn--yes { background: #15120e; color: #f1ead8; }
+.ed-makeup__note {
+  font-family: var(--ed-serif); font-style: italic;
+  font-size: 15px; color: var(--ed-faint); margin-top: 14px;
+}

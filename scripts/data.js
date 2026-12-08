@@ -1028,6 +1028,21 @@ var DATA = {
         }
       ]
     },
+    // The makeup artist for the morning, and a quick way for each girl to
+    // tell Laura yes or no. The buttons open a text with the answer filled
+    // in (no forms on this site). Put Laura's number in textTo, like
+    // "+13165551234", and the text goes straight to her.
+    makeup: {
+      eyebrow: "The Morning Of",
+      title: "Makeup",
+      artist: "Boston Craig",
+      body: "Boston Craig is doing makeup at Crestview the morning of the wedding. Take a look at her work, then let Laura know if you would like yours done.",
+      link: "https://www.tiktok.com/@boston.craig",
+      linkLabel: "See her work on TikTok",
+      textTo: "",
+      yes: { label: "Yes, I want my makeup done", text: "Hi Laura! Yes, I would love to have my makeup done by Boston on the wedding morning." },
+      no: { label: "No thanks, I'll do my own", text: "Hi Laura! No thanks on makeup, I will do my own for the wedding." }
+    },
     colors: {
       eyebrow: "The Palette",
       title: "Our Colors",
@@ -1048,6 +1063,14 @@ var DATA = {
       caption: "The dressing room, where the morning begins"
     },
     schedule: [
+      {
+        time: "9:00",
+        name: "Getting Ready",
+        venue: "Crestview Country Club",
+        place: "1000 N 127th St E · Wichita, Kansas",
+        when: "We have Crestview all day, so we meet there in the morning to get ready together, then head to the church",
+        map: mapFor("Crestview Country Club, 1000 N 127th St E, Wichita, KS")
+      },
       {
         time: "4:00",
         name: "The Ceremony",
