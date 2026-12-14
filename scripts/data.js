@@ -848,11 +848,11 @@ var DATA = {
     },
     schedule: [
       {
-        time: "11 to 1",
+        time: "3 to 5",
         name: "Rehearsal",
         venue: "Central Community Church",
         place: "Wichita, Kansas",
-        when: "11:00 AM to 1:00 PM",
+        when: "3:00 PM to 5:00 PM",
         map: mapFor("Central Community Church Wichita KS"),
         photo: {
           src: "assets/img/venue/central-community-exterior.jpg",
