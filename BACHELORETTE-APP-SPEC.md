@@ -254,7 +254,7 @@ Keyless Google Maps embeds plus an "Open in Maps" link.
 Queries: House `83 Carrington Dr Pawleys Island SC`; Broadway at the Beach
 `Broadway at the Beach Myrtle Beach SC`; Murrells Inlet
 `Murrells Inlet MarshWalk SC`; Ceremony and Rehearsal
-`Central Community Church Wichita KS`; Blessing and Rehearsal Dinner
+`Central Community Church Wichita KS`; Rehearsal Dinner
 `Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206`; Reception `Crestview Country Club Wichita KS`.
 
 -----

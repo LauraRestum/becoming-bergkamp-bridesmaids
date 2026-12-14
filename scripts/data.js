@@ -81,7 +81,7 @@ var DATA = {
         chapter: "Chapter I",
         tag: "Friday, March 19th",
         title: "Rehearsal Dinner",
-        subtitle: "The rehearsal, the blessing and dinner after"
+        subtitle: "The rehearsal and dinner after"
       },
       {
         route: "#/day-of",
@@ -861,20 +861,17 @@ var DATA = {
         }
       },
       {
-        time: "4:00",
-        name: "Blessing Ceremony",
-        venue: "Church of the Magdalen",
-        place: "Wichita, Kansas",
-        when: "4:00 PM",
-        map: mapFor("Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206")
-      },
-      {
-        time: "After",
+        time: "Later",
         name: "Rehearsal Dinner",
         venue: "Church of the Magdalen",
         place: "Wichita, Kansas",
-        when: "to follow the blessing",
-        map: mapFor("Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206")
+        when: "time to come",
+        map: mapFor("Church of the Magdalen, 12626 E 21st St N, Wichita, KS 67206"),
+        photo: {
+          src: "assets/img/venue/magdalen-exterior.jpg",
+          alt: "Church of the Magdalen, a light stone church with a dark dome and gold cross, arched glass entrances and young trees out front",
+          caption: "Church of the Magdalen, where we have dinner"
+        }
       }
     ],
     footerScript: "see you there",
